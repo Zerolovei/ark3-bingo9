@@ -7,7 +7,11 @@
 <title>ARK9 第九回ビンゴ</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:system-ui,"Yu Gothic",sans-serif}
+html,body{
+ margin:0;
+ min-height:100%;
+ font-family:system-ui,"Yu Gothic",sans-serif;
+}
 body{background:#21163e;color:white}
 button,select{font:inherit}
 button{border:0;cursor:pointer;font-weight:bold}
@@ -18,20 +22,30 @@ button:disabled{opacity:.45;cursor:default}
  width:min(100%,600px);
  min-height:100svh;
  margin:auto;
- background:#21163e url("bac(1).png")
- center top/100% 100% no-repeat;
+ background-color:#21163e;
+ background-image:url("./bac.png");
+ background-position:center top;
+ background-size:100% 100%;
+ background-repeat:no-repeat;
 }
 #version{
- position:absolute;right:10px;top:6px;
+ position:absolute;
+ right:10px;top:6px;
  font-size:27px;font-weight:900;
- color:#d9b3ff;text-shadow:0 2px 5px #000;
+ color:#d9b3ff;
+ text-shadow:0 2px 5px #000;
  z-index:2;
 }
 #content{
- min-height:100svh;padding:0 8px 24px;
- display:flex;flex-direction:column;
+ min-height:100svh;
+ padding:0 8px 24px;
+ display:flex;
+ flex-direction:column;
 }
-#topSpace{height:clamp(135px,25vw,185px);flex-shrink:0}
+#topSpace{
+ height:clamp(135px,25vw,185px);
+ flex-shrink:0;
+}
 #game{
  background:#24184988;
  border:1px solid #ffffff55;
@@ -41,8 +55,10 @@ button:disabled{opacity:.45;cursor:default}
  box-shadow:0 4px 18px #0005;
 }
 #status,#chosen{
- text-align:center;font-weight:bold;
- font-size:13px;padding:6px;
+ text-align:center;
+ font-weight:bold;
+ font-size:13px;
+ padding:6px;
 }
 #board{
  display:grid;
@@ -50,17 +66,21 @@ button:disabled{opacity:.45;cursor:default}
  gap:3px;
 }
 .cell{
- aspect-ratio:1;min-width:0;
+ aspect-ratio:1;
+ min-width:0;
  border:1px solid #ffffff99;
  border-radius:5px;
- background:#fff;color:#30243e;
+ background:#fff;
+ color:#30243e;
  padding:2px 1px;
  font-size:clamp(9px,2.05vw,14px);
  line-height:1.1;
  word-break:break-all;
  overflow-wrap:anywhere;
- display:flex;align-items:center;
- justify-content:center;text-align:center;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
 }
 .cell.pink{background:#f3b9df;color:#843269}
 .cell.gray{background:#77737e;color:#fff}
@@ -83,101 +103,145 @@ button:disabled{opacity:.45;cursor:default}
  outline-offset:-2px;
  animation:glow 1s infinite alternate;
 }
-@keyframes glow{to{filter:brightness(1.25)}}
+@keyframes glow{
+ to{filter:brightness(1.25)}
+}
 
 #searchPanel{
  margin:9px 0;
- background:#ffffffed;color:#37294c;
- border-radius:12px;padding:9px;
+ background:#ffffffed;
+ color:#37294c;
+ border-radius:12px;
+ padding:9px;
 }
 #searchPanel label{
- display:block;font-weight:bold;
- font-size:13px;margin-bottom:5px;
+ display:block;
+ font-weight:bold;
+ font-size:13px;
+ margin-bottom:5px;
 }
 #search{
- width:100%;border:1px solid #c5b6d7;
- border-radius:9px;padding:9px;
- background:#fff;color:#30243e;
+ width:100%;
+ border:1px solid #c5b6d7;
+ border-radius:9px;
+ padding:9px;
+ background:#fff;
+ color:#30243e;
 }
 #searchCount{
- font-size:11px;margin-top:5px;
- color:#665677;text-align:center;
+ font-size:11px;
+ margin-top:5px;
+ color:#665677;
+ text-align:center;
 }
 #buttons{
  display:grid;
  grid-template-columns:1fr 1fr;
- gap:7px;margin-top:9px;
+ gap:7px;
+ margin-top:9px;
 }
 .action{
- padding:10px 4px;min-height:43px;
- border-radius:11px;font-size:12px;
- background:#fff;color:#49335f;
+ padding:10px 4px;
+ min-height:43px;
+ border-radius:11px;
+ font-size:12px;
+ background:#fff;
+ color:#49335f;
 }
 .regen{background:#a67ce7;color:#fff}
 .hold{background:#88838d;color:#fff}
 .hold.active{
- background:#ffd452;color:#563700;
+ background:#ffd452;
+ color:#563700;
  box-shadow:0 0 13px #ffca45;
  animation:glow 1s infinite alternate;
 }
 #bradButton{
- position:fixed;right:12px;bottom:18px;
+ position:fixed;
+ right:12px;
+ bottom:18px;
  z-index:10;
- width:55px;height:55px;
+ width:55px;
+ height:55px;
  border-radius:50%;
  background:linear-gradient(135deg,#ffc45c,#eb7926);
  color:#572400;
  border:3px solid #fff0a7;
  box-shadow:0 4px 14px #0007;
- font-size:29px;font-weight:900;
+ font-size:29px;
+ font-weight:900;
 }
-#bradButton:disabled{opacity:.5}
 #hint{
- text-align:center;font-size:11px;
- line-height:1.6;margin:9px 0 0;
+ text-align:center;
+ font-size:11px;
+ line-height:1.6;
+ margin:9px 0 0;
 }
-#bottomSpace{flex:1;min-height:250px}
+#bottomSpace{
+ flex:1;
+ min-height:250px;
+}
 
 #overlay{
- position:fixed;inset:0;z-index:50;
+ position:fixed;
+ inset:0;
+ z-index:50;
  background:#0b071adf;
- display:none;align-items:center;
- justify-content:center;padding:12px;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:12px;
 }
 #overlay.show{display:flex}
 #modal{
  width:min(100%,450px);
- max-height:94svh;overflow-y:auto;
- background:white;color:#39264b;
+ max-height:94svh;
+ overflow-y:auto;
+ background:white;
+ color:#39264b;
  border-radius:23px;
- padding:22px 15px;text-align:center;
+ padding:22px 15px;
+ text-align:center;
 }
 #modal.pink{background:#ffe7f5}
 #modal.gray{background:#ebe8f2}
 #modal.bradModal{background:#fff0d5}
-#modal h2{margin:0 0 12px;font-size:22px}
+#modal h2{
+ margin:0 0 12px;
+ font-size:22px;
+}
 #modal p{line-height:1.6}
 #modal select{
- width:100%;padding:12px;
- border-radius:12px;margin:10px 0;
+ width:100%;
+ padding:12px;
+ border-radius:12px;
+ margin:10px 0;
 }
 .bigName{
  font-size:clamp(31px,9vw,46px);
- font-weight:900;margin:17px 0;
+ font-weight:900;
+ margin:17px 0;
 }
 .bigMessage{
  font-size:clamp(22px,6vw,31px);
- font-weight:900;line-height:1.5;
+ font-weight:900;
+ line-height:1.5;
 }
 .modalButton{
- border-radius:13px;padding:13px 18px;
- background:#9255d0;color:#fff;margin:6px;
+ border-radius:13px;
+ padding:13px 18px;
+ background:#9255d0;
+ color:#fff;
+ margin:6px;
 }
 .push{
- display:block;width:100%;
- min-height:105px;border-radius:20px;
+ display:block;
+ width:100%;
+ min-height:105px;
+ border-radius:20px;
  background:linear-gradient(135deg,#f25ca7,#9b58e0);
- color:white;font-size:clamp(35px,10vw,52px);
+ color:white;
+ font-size:clamp(35px,10vw,52px);
  margin:18px 0 10px;
  box-shadow:0 5px 0 #6f367a;
 }
@@ -189,9 +253,12 @@ button:disabled{opacity:.45;cursor:default}
 .defer{background:#77717f;color:#fff}
 
 #bingoEffect{
- position:fixed;inset:0;z-index:100;
+ position:fixed;
+ inset:0;
+ z-index:100;
  display:none;
- align-items:center;justify-content:center;
+ align-items:center;
+ justify-content:center;
  background:#2b0649c9;
  cursor:pointer;
 }
@@ -215,7 +282,7 @@ button:disabled{opacity:.45;cursor:default}
 <body>
 
 <div id="app">
- <div id="version">ζ</div>
+ <div id="version">η</div>
  <div id="content">
   <div id="topSpace"></div>
 
@@ -276,26 +343,49 @@ button:disabled{opacity:.45;cursor:default}
 <script>
 "use strict";
 
-const STORAGE_KEY="ark9_staff_bingo_zeta_v1";
+const STORAGE_KEY="ark9_staff_bingo_eta_v1";
 
 const STAFF=[
- "野田さん","矢田部さん","斎藤さん",
- "松井さん","福島さん","長谷川さん",
- "萩原さん","川田さん","大島さん",
- "金子さん","遠藤さん","クノウさん",
- "竹島さん","マークさん"
+ "野田さん",
+ "矢田部さん",
+ "斎藤さん",
+ "松井さん",
+ "福島さん",
+ "長谷川さん",
+ "萩原さん",
+ "川田さん",
+ "大島さん",
+ "金子さん",
+ "遠藤さん",
+ "クノウさん",
+ "竹島さん",
+ "内藤さん",
+ "マークさん"
 ];
 
-// 検索専用・五十音順
+// 検索・推し選択用の五十音順
 const STAFF_ORDER=[
- "遠藤さん","大島さん","金子さん",
- "川田さん","クノウさん","斎藤さん",
- "竹島さん","長谷川さん","萩原さん",
- "福島さん","マークさん","松井さん",
- "野田さん","矢田部さん"
+ "遠藤さん",
+ "大島さん",
+ "金子さん",
+ "川田さん",
+ "クノウさん",
+ "斎藤さん",
+ "竹島さん",
+ "長谷川さん",
+ "内藤さん",
+ "萩原さん",
+ "福島さん",
+ "マークさん",
+ "松井さん",
+ "野田さん",
+ "矢田部さん"
 ];
 
-const SECRET_EXCLUDED=["マークさん","萩原さん"];
+const SECRET_EXCLUDED=[
+ "マークさん",
+ "萩原さん"
+];
 
 const AREAS=[
  "笹塚","幡ヶ谷","初台","西原","大山",
@@ -320,10 +410,12 @@ function shuffle(a){
 }
 
 const LINES=[];
-for(let r=0;r<8;r++)
+for(let r=0;r<8;r++){
  LINES.push(Array.from({length:8},(_,c)=>r*8+c));
-for(let c=0;c<8;c++)
+}
+for(let c=0;c<8;c++){
  LINES.push(Array.from({length:8},(_,r)=>r*8+c));
+}
 LINES.push(Array.from({length:8},(_,i)=>i*8+i));
 LINES.push(Array.from({length:8},(_,i)=>i*8+7-i));
 
@@ -335,10 +427,12 @@ function makeCard(){
  const names=[];
  const regular=STAFF.filter(n=>n!=="マークさん");
 
- // 13名を最低2枚
- for(const n of regular)names.push(n,n);
+ // マークさん以外14名を最低2枚
+ for(const n of regular){
+  names.push(n,n);
+ }
 
- // マークさん1枚固定
+ // マークさんは1枚固定
  names.push("マークさん");
 
  // 今日から推し候補を2名以上確保
@@ -347,7 +441,7 @@ function makeCard(){
  );
  names.push(eligible[0],eligible[1]);
 
- // 残り19枚
+ // 残り17枚をランダム抽選
  while(names.length<48){
   names.push(pick(regular));
  }
@@ -360,19 +454,28 @@ function makeCard(){
   for(let c=0;c<8;c++){
    let type="staff";
 
-   if(r===c)type="gray";
-   else if(r+c===7)type="pink";
+   // 左上から右下はグレー
+   if(r===c){
+    type="gray";
+   }
+   // 右上から左下はピンク
+   else if(r+c===7){
+    type="pink";
+   }
 
    if(type==="staff"){
     cells.push({
-     type,name:mixed[k++],
-     open:false,brad:false
+     type,
+     name:mixed[k++],
+     open:false,
+     brad:false
     });
    }else{
     cells.push({
      type,
      name:type==="pink"?"♥":"？？？",
-     open:false,brad:false
+     open:false,
+     brad:false
     });
    }
   }
@@ -384,8 +487,16 @@ function makeCard(){
   secret:null,
   started:false,
   events:{
-   first:{triggered:false,held:false,done:false},
-   second:{triggered:false,held:false,done:false}
+   first:{
+    triggered:false,
+    held:false,
+    done:false
+   },
+   second:{
+    triggered:false,
+    held:false,
+    done:false
+   }
   },
   bradUsed:false,
   last:null
@@ -393,13 +504,20 @@ function makeCard(){
 }
 
 function save(){
- localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+ localStorage.setItem(
+  STORAGE_KEY,
+  JSON.stringify(state)
+ );
 }
 
 function load(){
  try{
-  const s=JSON.parse(localStorage.getItem(STORAGE_KEY));
-  if(s&&s.cells?.length===64&&s.events)return s;
+  const s=JSON.parse(
+   localStorage.getItem(STORAGE_KEY)
+  );
+  if(s&&s.cells?.length===64&&s.events){
+   return s;
+  }
  }catch(e){}
  return makeCard();
 }
@@ -428,6 +546,7 @@ function showModal(title,html,buttons,kind=""){
   b.onclick=data.action;
   $("modalActions").appendChild(b);
  }
+
  $("overlay").classList.add("show");
 }
 
@@ -439,28 +558,36 @@ function closeModal(){
 function showStart(){
  if(state.started)return;
 
- const names=STAFF_ORDER.filter(n=>n!=="マークさん");
+ const names=STAFF_ORDER.filter(
+  n=>n!=="マークさん"
+ );
+
  const options=names.map(n=>
   `<option value="${n}">${n}</option>`
  ).join("");
 
  showModal(
   "💗 推しスタッフを選んで！",
-  `<p>13名から1人選択。<br>
+  `<p>14名から1人選択。<br>
   ゲーム開始後は変更できません。</p>
   <select id="favoriteSelect">${options}</select>`,
   [{
    label:"このスタッフを推す！",
-   action:()=>chooseFavorite($("favoriteSelect").value)
+   action:()=>chooseFavorite(
+    $("favoriteSelect").value
+   )
   }],
   "pink"
  );
 }
 
 function chooseFavorite(name){
- if(state.started||name==="マークさん")return;
+ if(state.started||name==="マークさん"){
+  return;
+ }
 
  const counts=countStaff();
+
  const candidates=STAFF.filter(n=>
   n!==name &&
   !SECRET_EXCLUDED.includes(n) &&
@@ -483,10 +610,13 @@ function chooseFavorite(name){
 
 function completed(name){
  if(!name)return false;
+
  const cells=state.cells.filter(c=>
   c.type==="staff"&&c.name===name
  );
- return cells.length>0&&cells.every(c=>c.open);
+
+ return cells.length>0&&
+  cells.every(c=>c.open);
 }
 
 function evaluateEvents(){
@@ -511,11 +641,19 @@ function evaluateEvents(){
 
 function lineStatus(){
  const bingo=[],reach=[];
+
  for(const line of LINES){
-  const n=line.filter(i=>state.cells[i].open).length;
-  if(n===8)bingo.push(line);
-  else if(n===7)reach.push(line);
+  const n=line.filter(
+   i=>state.cells[i].open
+  ).length;
+
+  if(n===8){
+   bingo.push(line);
+  }else if(n===7){
+   reach.push(line);
+  }
  }
+
  return {bingo,reach};
 }
 
@@ -534,6 +672,7 @@ function updateSearchOptions(){
   opt.textContent=name;
   select.appendChild(opt);
  }
+
  select.value=searchValue;
 }
 
@@ -551,15 +690,33 @@ function render(){
   const b=document.createElement("button");
   b.className="cell "+cell.type;
 
-  if(cell.open)b.classList.add("open");
-  if(cell.open&&state.last===i)b.classList.add("last");
-  if(!cell.open&&rset.has(i))b.classList.add("reach");
-  if(cell.open&&bset.has(i))b.classList.add("bingo");
-  if(cell.brad)b.classList.add("brad");
+  if(cell.open){
+   b.classList.add("open");
+  }
 
-  if(searchValue&&
-     cell.type==="staff"&&
-     cell.name===searchValue&&!cell.open){
+  if(cell.open&&state.last===i){
+   b.classList.add("last");
+  }
+
+  if(!cell.open&&rset.has(i)){
+   b.classList.add("reach");
+  }
+
+  if(cell.open&&bset.has(i)){
+   b.classList.add("bingo");
+  }
+
+  if(cell.brad){
+   b.classList.add("brad");
+  }
+
+  // 検索対象はスタッフだけ
+  if(
+   searchValue &&
+   cell.type==="staff" &&
+   cell.name===searchValue &&
+   !cell.open
+  ){
    b.classList.add("searchHit");
    matches++;
   }
@@ -573,9 +730,13 @@ function render(){
   ?`「${searchValue}」の未開封マス：${matches}枚`
   :"未開封のスタッフマスが青く光ります";
 
- const opened=state.cells.filter(c=>c.open).length;
+ const opened=state.cells.filter(
+  c=>c.open
+ ).length;
+
  $("status").textContent=
-  `開封 ${opened}/64 ｜ リーチ ${reach.length} ｜ `+
+  `開封 ${opened}/64 ｜ `+
+  `リーチ ${reach.length} ｜ `+
   `ビンゴ ${bingo.length}`+
   (bingo.length===18?" 🎉 ALL BINGO!":"");
 
@@ -585,11 +746,14 @@ function render(){
 
  $("regenerate").disabled=state.started;
  $("start").disabled=state.started;
+
  $("start").textContent=state.started
   ?"🔒 ゲーム開始済み"
   :"💗 推しを選んで開始";
 
- $("bradButton").disabled=!state.started||state.bradUsed;
+ $("bradButton").disabled=
+  !state.started||state.bradUsed;
+
  $("bradButton").title=state.bradUsed
   ?"ブラッドさんイベント実行済み"
   :"突然のブラッドさん";
@@ -601,8 +765,12 @@ function render(){
   const e=state.events[key];
   const b=$(id);
 
-  b.classList.toggle("active",e.held&&!e.done);
+  b.classList.toggle(
+   "active",e.held&&!e.done
+  );
+
   b.disabled=!e.held||e.done;
+
   b.textContent=e.done
    ?`イベント${num} 実行済み`
    :e.held
@@ -643,9 +811,12 @@ function tap(i){
 
 function showBingoIfNew(before){
  const after=lineStatus().bingo.length;
+
  if(after>before){
   $("bingoText").textContent=after===18
-   ?"ALL BINGO!":"BINGO!";
+   ?"ALL BINGO!"
+   :"BINGO!";
+
   $("bingoEffect").classList.add("show");
  }
 }
@@ -656,21 +827,28 @@ $("bingoEffect").onclick=()=>{
 
 function openEvent(key){
  const e=state.events[key];
+
  if(!e.triggered||e.done)return;
 
  const first=key==="first";
- const name=first?state.favorite:state.secret;
+ const name=first
+  ?state.favorite
+  :state.secret;
+
  const message=first
   ?"あなたが私の推しなんです！"
   :"今日からあなたが私の推しです！";
 
  showModal(
-  first?"💗 推しスタッフイベント！"
-       :"✨ 今日から推しスタッフ！",
+  first
+   ?"💗 推しスタッフイベント！"
+   :"✨ 今日から推しスタッフ！",
+
   `<div class="bigName">${name}</div>
    <div class="bigMessage">${message}</div>
    <p>スタッフ本人にスマホを見せて<br>
    押してもらってね！</p>`,
+
   [
    {
     label:"押して！",
@@ -683,6 +861,7 @@ function openEvent(key){
     action:()=>holdEvent(key)
    }
   ],
+
   first?"pink":"gray"
  );
 }
@@ -699,11 +878,15 @@ function executeEvent(key){
  const e=state.events[key];
  if(e.done)return;
 
- const target=key==="first"?"pink":"gray";
+ const target=key==="first"
+  ?"pink":"gray";
 
  for(const c of state.cells){
   if(c.type===target){
-   c.type=key==="first"?"unlockedPink":"unlockedGray";
+   c.type=key==="first"
+    ?"unlockedPink"
+    :"unlockedGray";
+
    c.name=pick(AREAS);
    c.open=false;
   }
@@ -711,6 +894,7 @@ function executeEvent(key){
 
  e.done=true;
  e.held=false;
+
  save();
  closeModal();
  render();
@@ -718,7 +902,8 @@ function executeEvent(key){
  showModal(
   "🎉 パネル解放！",
   `<div class="bigMessage">
-   ${key==="first"?"ピンク":"グレー"}の8マスが<br>
+   ${key==="first"?"ピンク":"グレー"}の
+   8マスが<br>
    笹塚エリアの地名に変わりました！
    </div>
    <p>地名は重複あり。<br>
@@ -736,7 +921,11 @@ function executeEvent(key){
 
 // ブラッドさんイベント
 function openBrad(){
- if(!state.started||state.bradUsed||modalOpen)return;
+ if(
+  !state.started||
+  state.bradUsed||
+  modalOpen
+ )return;
 
  showModal(
   "🟠 突然のブラッドさん。",
@@ -784,12 +973,15 @@ function showBradPush(){
 function executeBrad(){
  if(state.bradUsed)return;
 
- // 封印中のピンク・グレーは除外
+ // 封印中のピンク・グレーを除外
  const candidates=[];
+
  state.cells.forEach((c,i)=>{
-  if(!c.open&&
-     c.type!=="pink"&&
-     c.type!=="gray"){
+  if(
+   !c.open &&
+   c.type!=="pink" &&
+   c.type!=="gray"
+  ){
    candidates.push(i);
   }
  });
@@ -840,6 +1032,7 @@ $("search").onchange=e=>{
 
 $("regenerate").onclick=()=>{
  if(state.started)return;
+
  state=makeCard();
  searchValue="";
  save();
@@ -847,8 +1040,15 @@ $("regenerate").onclick=()=>{
 };
 
 $("start").onclick=showStart;
-$("hold1").onclick=()=>openEvent("first");
-$("hold2").onclick=()=>openEvent("second");
+
+$("hold1").onclick=()=>{
+ openEvent("first");
+};
+
+$("hold2").onclick=()=>{
+ openEvent("second");
+};
+
 $("bradButton").onclick=openBrad;
 
 state=load();
@@ -859,7 +1059,10 @@ if(state.started){
   const e=state.events[key];
   return e.triggered&&!e.done&&!e.held;
  });
- if(pending)openEvent(pending);
+
+ if(pending){
+  openEvent(pending);
+ }
 }
 </script>
 </body>
