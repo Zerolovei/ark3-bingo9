@@ -12,10 +12,20 @@ html,body{
  min-height:100%;
  font-family:system-ui,"Yu Gothic",sans-serif;
 }
-body{background:#21163e;color:white}
+body{
+ background:#21163e;
+ color:white;
+}
 button,select{font:inherit}
-button{border:0;cursor:pointer;font-weight:bold}
-button:disabled{opacity:.45;cursor:default}
+button{
+ border:0;
+ cursor:pointer;
+ font-weight:bold;
+}
+button:disabled{
+ opacity:.45;
+ cursor:default;
+}
 
 #app{
  position:relative;
@@ -30,8 +40,10 @@ button:disabled{opacity:.45;cursor:default}
 }
 #version{
  position:absolute;
- right:10px;top:6px;
- font-size:27px;font-weight:900;
+ right:10px;
+ top:6px;
+ font-size:27px;
+ font-weight:900;
  color:#d9b3ff;
  text-shadow:0 2px 5px #000;
  z-index:2;
@@ -82,15 +94,42 @@ button:disabled{opacity:.45;cursor:default}
  justify-content:center;
  text-align:center;
 }
-.cell.pink{background:#f3b9df;color:#843269}
-.cell.gray{background:#77737e;color:#fff}
-.cell.unlockedPink{background:#ffe2f3;color:#71385c}
-.cell.unlockedGray{background:#dedbe5;color:#484050}
-.cell.station{background:#fff5d8;color:#5b451c}
-.cell.open{background:#51c886;color:#153d2c}
-.cell.last{background:#ffdc5a;color:#4d3500}
-.cell.reach{background:#a37cde;color:white}
-.cell.bingo{background:#fa73b5;color:#40172c}
+.cell.pink{
+ background:#f3b9df;
+ color:#843269;
+}
+.cell.gray{
+ background:#77737e;
+ color:#fff;
+}
+.cell.unlockedPink{
+ background:#ffe2f3;
+ color:#71385c;
+}
+.cell.unlockedGray{
+ background:#dedbe5;
+ color:#484050;
+}
+.cell.station{
+ background:#fff5d8;
+ color:#5b451c;
+}
+.cell.open{
+ background:#51c886;
+ color:#153d2c;
+}
+.cell.last{
+ background:#ffdc5a;
+ color:#4d3500;
+}
+.cell.reach{
+ background:#a37cde;
+ color:white;
+}
+.cell.bingo{
+ background:#fa73b5;
+ color:#40172c;
+}
 .cell.brad{
  background:#ff982d!important;
  color:#492200!important;
@@ -149,14 +188,21 @@ button:disabled{opacity:.45;cursor:default}
  background:#fff;
  color:#49335f;
 }
-.regen{background:#a67ce7;color:#fff}
-.hold{background:#88838d;color:#fff}
+.regen{
+ background:#a67ce7;
+ color:#fff;
+}
+.hold{
+ background:#88838d;
+ color:#fff;
+}
 .hold.active{
  background:#ffd452;
  color:#563700;
  box-shadow:0 0 13px #ffca45;
  animation:glow 1s infinite alternate;
 }
+
 #bradButton{
  position:fixed;
  right:12px;
@@ -172,6 +218,24 @@ button:disabled{opacity:.45;cursor:default}
  font-size:29px;
  font-weight:900;
 }
+#bradButton:disabled{
+ opacity:.65;
+}
+#bradTimer{
+ position:fixed;
+ right:7px;
+ bottom:77px;
+ z-index:10;
+ padding:5px 7px;
+ border-radius:9px;
+ background:#251532dd;
+ color:#fff;
+ font-size:11px;
+ font-weight:bold;
+ text-align:center;
+ display:none;
+}
+
 #hint{
  text-align:center;
  font-size:11px;
@@ -181,6 +245,53 @@ button:disabled{opacity:.45;cursor:default}
 #bottomSpace{
  flex:1;
  min-height:250px;
+}
+
+/* 最下部の管理エリア */
+#manage{
+ margin:12px 0 0;
+ background:#241849df;
+ border:1px solid #ffffff55;
+ border-radius:17px;
+ padding:14px;
+ text-align:center;
+ box-shadow:0 4px 15px #0005;
+}
+#manage h3{
+ margin:0 0 10px;
+ font-size:17px;
+}
+#backupInfo{
+ background:#ffffff15;
+ border-radius:11px;
+ padding:11px 8px;
+ margin-bottom:12px;
+ font-size:12px;
+ line-height:1.9;
+}
+#manageButtons{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+.manageButton{
+ min-height:58px;
+ border-radius:12px;
+ font-size:15px;
+}
+#loadButton{
+ background:#a9d9ff;
+ color:#153c65;
+}
+#resetButton{
+ background:#ffb5c1;
+ color:#702c3b;
+}
+#manageNote{
+ font-size:11px;
+ line-height:1.6;
+ color:#e4d9ed;
+ margin:12px 0 0;
 }
 
 #overlay{
@@ -193,7 +304,9 @@ button:disabled{opacity:.45;cursor:default}
  justify-content:center;
  padding:12px;
 }
-#overlay.show{display:flex}
+#overlay.show{
+ display:flex;
+}
 #modal{
  width:min(100%,450px);
  max-height:94svh;
@@ -204,14 +317,22 @@ button:disabled{opacity:.45;cursor:default}
  padding:22px 15px;
  text-align:center;
 }
-#modal.pink{background:#ffe7f5}
-#modal.gray{background:#ebe8f2}
-#modal.bradModal{background:#fff0d5}
+#modal.pink{
+ background:#ffe7f5;
+}
+#modal.gray{
+ background:#ebe8f2;
+}
+#modal.bradModal{
+ background:#fff0d5;
+}
 #modal h2{
  margin:0 0 12px;
  font-size:22px;
 }
-#modal p{line-height:1.6}
+#modal p{
+ line-height:1.6;
+}
 #modal select{
  width:100%;
  padding:12px;
@@ -251,7 +372,18 @@ button:disabled{opacity:.45;cursor:default}
  color:#572700;
  box-shadow:0 5px 0 #b45a15;
 }
-.defer{background:#77717f;color:#fff}
+.defer{
+ background:#77717f;
+ color:#fff;
+}
+.danger{
+ background:#d84c68;
+ color:white;
+}
+.restore{
+ background:#3285c6;
+ color:white;
+}
 
 #bingoEffect{
  position:fixed;
@@ -263,7 +395,9 @@ button:disabled{opacity:.45;cursor:default}
  background:#2b0649c9;
  cursor:pointer;
 }
-#bingoEffect.show{display:flex}
+#bingoEffect.show{
+ display:flex;
+}
 #bingoText{
  font-size:clamp(65px,17vw,130px);
  font-weight:1000;
@@ -275,15 +409,20 @@ button:disabled{opacity:.45;cursor:default}
  animation:bingoPop .8s ease-in-out infinite alternate;
 }
 @keyframes bingoPop{
- from{transform:scale(.92) rotate(-3deg)}
- to{transform:scale(1.1) rotate(3deg)}
+ from{
+  transform:scale(.92) rotate(-3deg);
+ }
+ to{
+  transform:scale(1.1) rotate(3deg);
+ }
 }
 </style>
 </head>
 <body>
 
 <div id="app">
- <div id="version">θ</div>
+ <div id="version">ι</div>
+
  <div id="content">
   <div id="topSpace"></div>
 
@@ -306,27 +445,55 @@ button:disabled{opacity:.45;cursor:default}
     <button id="regenerate" class="action regen">
      🔄 カード再生成
     </button>
+
     <button id="start" class="action">
      💗 推しを選んで開始
     </button>
+
     <button id="hold1" class="action hold">
      イベント保留①
     </button>
+
     <button id="hold2" class="action hold">
      イベント保留②
     </button>
    </div>
 
    <p id="hint">
-    ピンク・グレーの両方を解放しないと<br>
-    ビンゴは完成しません。
+    ピンク・グレーの封印は<br>
+    それぞれの推しイベントで解放！
    </p>
   </section>
 
   <div id="bottomSpace"></div>
+
+  <!-- 最下部の管理エリア -->
+  <section id="manage">
+   <h3>💾 セーブ・ロード管理</h3>
+
+   <div id="backupInfo">
+    バックアップ情報を読み込み中…
+   </div>
+
+   <div id="manageButtons">
+    <button id="loadButton" class="manageButton">
+     📂 ロード
+    </button>
+
+    <button id="resetButton" class="manageButton">
+     🔄 リセット
+    </button>
+   </div>
+
+   <p id="manageNote">
+    12時間ごとに自動バックアップ。<br>
+    リセットしてもバックアップは残ります。
+   </p>
+  </section>
  </div>
 </div>
 
+<div id="bradTimer"></div>
 <button id="bradButton" title="突然のブラッドさん">B</button>
 
 <div id="overlay">
@@ -344,7 +511,28 @@ button:disabled{opacity:.45;cursor:default}
 <script>
 "use strict";
 
-const STORAGE_KEY="ark9_staff_bingo_theta_v1";
+/* =========================
+   保存設定
+========================= */
+
+const STORAGE_KEY=
+ "ark9_staff_bingo_iota_v1";
+
+const AUTO_BACKUP_KEY=
+ "ark9_staff_bingo_auto_backup_v1";
+
+const RESET_BACKUP_KEY=
+ "ark9_staff_bingo_reset_backup_v1";
+
+const BACKUP_INTERVAL=
+ 12*60*60*1000;
+
+const BRAD_COOLDOWN=
+ 24*60*60*1000;
+
+/* =========================
+   スタッフ
+========================= */
 
 const STAFF=[
  "野田さん",
@@ -387,6 +575,10 @@ const SECRET_EXCLUDED=[
  "萩原さん"
 ];
 
+/* =========================
+   地名
+========================= */
+
 const AREAS=[
  "笹塚","幡ヶ谷","初台","西原","大山",
  "上原","元代々木","代々木","富ヶ谷",
@@ -397,53 +589,160 @@ const AREAS=[
  "大宮","西新宿","千駄ヶ谷"
 ];
 
-// Bイベント専用ステーション
 const STATIONS=[
  "五反田","新橋","麻布十番","南青山",
  "三軒茶屋","自由が丘","千歳船橋",
  "大森","北千束","塩浜","笹塚"
 ];
 
+/* =========================
+   共通処理
+========================= */
+
 const $=id=>document.getElementById(id);
-const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+const pick=a=>
+ a[Math.floor(Math.random()*a.length)];
 
 function shuffle(a){
  a=[...a];
+
  for(let i=a.length-1;i>0;i--){
   const j=Math.floor(Math.random()*(i+1));
   [a[i],a[j]]=[a[j],a[i]];
  }
+
  return a;
 }
 
+function clone(value){
+ return JSON.parse(JSON.stringify(value));
+}
+
+function readJSON(key){
+ try{
+  return JSON.parse(localStorage.getItem(key));
+ }catch(e){
+  return null;
+ }
+}
+
+function writeJSON(key,value){
+ try{
+  localStorage.setItem(
+   key,
+   JSON.stringify(value)
+  );
+  return true;
+ }catch(e){
+  alert(
+   "保存できませんでした。ブラウザの保存容量や設定を確認してください。"
+  );
+  return false;
+ }
+}
+
+function formatDate(timestamp){
+ if(!timestamp)return "保存なし";
+
+ return new Date(timestamp).toLocaleString(
+  "ja-JP",
+  {
+   year:"numeric",
+   month:"2-digit",
+   day:"2-digit",
+   hour:"2-digit",
+   minute:"2-digit"
+  }
+ );
+}
+
+function formatRemaining(ms){
+ if(ms<=0)return "利用可能";
+
+ const h=Math.floor(ms/3600000);
+ const m=Math.floor((ms%3600000)/60000);
+ const s=Math.floor((ms%60000)/1000);
+
+ return `${h}時間${m}分${s}秒`;
+}
+
+/* =========================
+   ビンゴライン
+========================= */
+
 const LINES=[];
+
 for(let r=0;r<8;r++){
- LINES.push(Array.from({length:8},(_,c)=>r*8+c));
+ LINES.push(
+  Array.from(
+   {length:8},
+   (_,c)=>r*8+c
+  )
+ );
 }
+
 for(let c=0;c<8;c++){
- LINES.push(Array.from({length:8},(_,r)=>r*8+c));
+ LINES.push(
+  Array.from(
+   {length:8},
+   (_,r)=>r*8+c
+  )
+ );
 }
-LINES.push(Array.from({length:8},(_,i)=>i*8+i));
-LINES.push(Array.from({length:8},(_,i)=>i*8+7-i));
+
+LINES.push(
+ Array.from(
+  {length:8},
+  (_,i)=>i*8+i
+ )
+);
+
+LINES.push(
+ Array.from(
+  {length:8},
+  (_,i)=>i*8+7-i
+ )
+);
+
+/* =========================
+   状態
+========================= */
 
 let state;
 let modalOpen=false;
 let searchValue="";
+let pendingBingo=false;
+
+/* =========================
+   カード生成
+========================= */
 
 function makeCard(){
  const names=[];
- const regular=STAFF.filter(n=>n!=="マークさん");
+ const regular=STAFF.filter(
+  n=>n!=="マークさん"
+ );
 
+ // 通常スタッフ14名を2枚ずつ保証
  for(const n of regular){
   names.push(n,n);
  }
 
+ // マークさんは1枚
  names.push("マークさん");
 
+ // 3枚以上の推し候補を確保
  const eligible=shuffle(
-  regular.filter(n=>n!=="萩原さん")
+  regular.filter(
+   n=>n!=="萩原さん"
+  )
  );
- names.push(eligible[0],eligible[1]);
+
+ names.push(
+  eligible[0],
+  eligible[1]
+ );
 
  while(names.length<48){
   names.push(pick(regular));
@@ -465,7 +764,7 @@ function makeCard(){
 
    if(type==="staff"){
     cells.push({
-     type,
+     type:"staff",
      name:mixed[k++],
      open:false,
      brad:false,
@@ -488,6 +787,7 @@ function makeCard(){
   favorite:null,
   secret:null,
   started:false,
+
   events:{
    first:{
     triggered:false,
@@ -500,42 +800,154 @@ function makeCard(){
     done:false
    }
   },
-  bradUsed:false,
+
+  // Bボタン最後の使用時刻
+  bradLastUsed:0,
+
   last:null
  };
 }
 
+/* =========================
+   通常セーブ
+========================= */
+
 function save(){
- localStorage.setItem(
-  STORAGE_KEY,
-  JSON.stringify(state)
+ writeJSON(STORAGE_KEY,state);
+ updateBackupInfo();
+}
+
+/* =========================
+   自動バックアップ
+========================= */
+
+function getAutoBackup(){
+ return readJSON(AUTO_BACKUP_KEY);
+}
+
+function getResetBackup(){
+ return readJSON(RESET_BACKUP_KEY);
+}
+
+function validState(s){
+ return !!(
+  s &&
+  Array.isArray(s.cells) &&
+  s.cells.length===64 &&
+  s.events &&
+  s.events.first &&
+  s.events.second
  );
 }
 
-function load(){
- try{
-  const s=JSON.parse(
-   localStorage.getItem(STORAGE_KEY)
-  );
-  if(s&&s.cells?.length===64&&s.events){
-   return s;
+function makeBackup(){
+ return {
+  savedAt:Date.now(),
+  data:clone(state)
+ };
+}
+
+function autoBackup(force=false){
+ const existing=getAutoBackup();
+ const now=Date.now();
+
+ if(
+  !force &&
+  existing &&
+  existing.savedAt &&
+  now-existing.savedAt<BACKUP_INTERVAL
+ ){
+  return false;
+ }
+
+ const success=writeJSON(
+  AUTO_BACKUP_KEY,
+  makeBackup()
+ );
+
+ if(success){
+  updateBackupInfo();
+ }
+
+ return success;
+}
+
+function saveBeforeReset(){
+ return writeJSON(
+  RESET_BACKUP_KEY,
+  makeBackup()
+ );
+}
+
+/*
+  12時間経過したら現在の状態を保存。
+
+  ページを閉じている間は処理できないため、
+  再表示時・操作時にも確認する。
+*/
+
+function checkAutoBackup(){
+ autoBackup(false);
+}
+
+/* =========================
+   保存データ読み込み
+========================= */
+
+function loadState(){
+ const s=readJSON(STORAGE_KEY);
+
+ if(validState(s)){
+  // 旧データとの互換性
+  if(typeof s.bradLastUsed!=="number"){
+   s.bradLastUsed=0;
   }
- }catch(e){}
+
+  return s;
+ }
+
  return makeCard();
 }
 
-function countStaff(){
- const counts={};
- for(const c of state.cells){
-  if(c.type==="staff"){
-   counts[c.name]=(counts[c.name]||0)+1;
-  }
- }
- return counts;
+/* =========================
+   バックアップ情報表示
+========================= */
+
+function updateBackupInfo(){
+ const auto=getAutoBackup();
+ const reset=getResetBackup();
+
+ const autoDate=auto&&validState(auto.data)
+  ?formatDate(auto.savedAt)
+  :"まだありません";
+
+ const resetDate=reset&&validState(reset.data)
+  ?formatDate(reset.savedAt)
+  :"まだありません";
+
+ $("backupInfo").innerHTML=
+  `💾 自動バックアップ：${autoDate}<br>`+
+  `↩️ リセット直前：${resetDate}`;
+
+ $("loadButton").disabled=
+  !(
+   (auto&&validState(auto.data))||
+   (reset&&validState(reset.data))
+  );
 }
 
-function showModal(title,html,buttons,kind=""){
+/* =========================
+   モーダル
+========================= */
+
+function showModal(
+ title,
+ html,
+ buttons,
+ kind=""
+){
  modalOpen=true;
+
  $("modal").className=kind;
  $("modalTitle").textContent=title;
  $("modalBody").innerHTML=html;
@@ -543,9 +955,13 @@ function showModal(title,html,buttons,kind=""){
 
  for(const data of buttons){
   const b=document.createElement("button");
+
   b.textContent=data.label;
-  b.className=data.className||"modalButton";
+  b.className=
+   data.className||"modalButton";
+
   b.onclick=data.action;
+
   $("modalActions").appendChild(b);
  }
 
@@ -555,7 +971,33 @@ function showModal(title,html,buttons,kind=""){
 function closeModal(){
  modalOpen=false;
  $("overlay").classList.remove("show");
+
+ if(pendingBingo){
+  pendingBingo=false;
+  showBingoEffect();
+ }
 }
+
+/* =========================
+   スタッフ数
+========================= */
+
+function countStaff(){
+ const counts={};
+
+ for(const c of state.cells){
+  if(c.type==="staff"){
+   counts[c.name]=
+    (counts[c.name]||0)+1;
+  }
+ }
+
+ return counts;
+}
+
+/* =========================
+   ゲーム開始
+========================= */
 
 function showStart(){
  if(state.started)return;
@@ -564,29 +1006,43 @@ function showStart(){
   n=>n!=="マークさん"
  );
 
- const options=names.map(n=>
-  `<option value="${n}">${n}</option>`
+ const options=names.map(
+  n=>`<option value="${n}">${n}</option>`
  ).join("");
 
  showModal(
   "💗 推しスタッフを選んで！",
-  `<p>14名から1人選択。<br>
-  ゲーム開始後は変更できません。</p>
-  <select id="favoriteSelect">${options}</select>`,
+
+  `<p>
+   14名から1人選択。<br>
+   ゲーム開始後は変更できません。
+   </p>
+   <select id="favoriteSelect">
+   ${options}
+   </select>`,
+
   [{
    label:"このスタッフを推す！",
-   action:()=>chooseFavorite(
-    $("favoriteSelect").value
-   )
+   action:()=>{
+    chooseFavorite(
+     $("favoriteSelect").value
+    );
+   }
+  },{
+   label:"戻る",
+   className:"modalButton defer",
+   action:closeModal
   }],
+
   "pink"
  );
 }
 
 function chooseFavorite(name){
- if(state.started||name==="マークさん"){
-  return;
- }
+ if(
+  state.started||
+  name==="マークさん"
+ )return;
 
  const counts=countStaff();
 
@@ -597,7 +1053,9 @@ function chooseFavorite(name){
  );
 
  if(!candidates.length){
-  alert("今日から推し候補がありません。");
+  alert(
+   "今日から推し候補がありません。"
+  );
   return;
  }
 
@@ -610,15 +1068,22 @@ function chooseFavorite(name){
  render();
 }
 
+/* =========================
+   推しイベント判定
+========================= */
+
 function completed(name){
  if(!name)return false;
 
  const cells=state.cells.filter(c=>
-  c.type==="staff"&&c.name===name
+  c.type==="staff" &&
+  c.name===name
  );
 
- return cells.length>0&&
-  cells.every(c=>c.open);
+ return (
+  cells.length>0 &&
+  cells.every(c=>c.open)
+ );
 }
 
 function evaluateEvents(){
@@ -627,22 +1092,33 @@ function evaluateEvents(){
  const first=state.events.first;
  const second=state.events.second;
 
- if(!first.triggered&&completed(state.favorite)){
+ if(
+  !first.triggered &&
+  completed(state.favorite)
+ ){
   first.triggered=true;
   save();
   openEvent("first");
   return;
  }
 
- if(!second.triggered&&completed(state.secret)){
+ if(
+  !second.triggered &&
+  completed(state.secret)
+ ){
   second.triggered=true;
   save();
   openEvent("second");
  }
 }
 
+/* =========================
+   ビンゴ判定
+========================= */
+
 function lineStatus(){
- const bingo=[],reach=[];
+ const bingo=[];
+ const reach=[];
 
  for(const line of LINES){
   const n=line.filter(
@@ -659,52 +1135,145 @@ function lineStatus(){
  return {bingo,reach};
 }
 
+function showBingoEffect(){
+ const n=lineStatus().bingo.length;
+
+ $("bingoText").textContent=
+  n===18?"ALL BINGO!":"BINGO!";
+
+ $("bingoEffect").classList.add("show");
+}
+
+function showBingoIfNew(before){
+ const after=lineStatus().bingo.length;
+
+ if(after<=before)return;
+
+ if(modalOpen){
+  pendingBingo=true;
+ }else{
+  showBingoEffect();
+ }
+}
+
+$("bingoEffect").onclick=()=>{
+ $("bingoEffect").classList.remove("show");
+};
+
+/* =========================
+   検索
+========================= */
+
 function updateSearchOptions(){
  const select=$("search");
+
  select.innerHTML="";
 
  const empty=document.createElement("option");
  empty.value="";
  empty.textContent="スタッフを選択";
+
  select.appendChild(empty);
 
  for(const name of STAFF_ORDER){
   const opt=document.createElement("option");
+
   opt.value=name;
   opt.textContent=name;
+
   select.appendChild(opt);
  }
 
  select.value=searchValue;
 }
 
+/* =========================
+   Bボタン残り時間
+========================= */
+
+function bradRemaining(){
+ if(!state.started)return 0;
+
+ const last=state.bradLastUsed||0;
+
+ if(!last)return 0;
+
+ return Math.max(
+  0,
+  BRAD_COOLDOWN-(Date.now()-last)
+ );
+}
+
+function updateBradTimer(){
+ const remaining=bradRemaining();
+
+ const disabled=
+  !state.started ||
+  remaining>0;
+
+ $("bradButton").disabled=disabled;
+
+ if(remaining>0){
+  $("bradTimer").style.display="block";
+  $("bradTimer").textContent=
+   "B 再使用まで\n"+
+   formatRemaining(remaining);
+
+  $("bradTimer").style.whiteSpace="pre-line";
+  $("bradButton").title=
+   "再使用まで "+formatRemaining(remaining);
+ }else{
+  $("bradTimer").style.display="none";
+
+  $("bradButton").title=state.started
+   ?"突然のブラッドさん"
+   :"ゲーム開始後に使用できます";
+ }
+}
+
+/* =========================
+   描画
+========================= */
+
 function render(){
  updateSearchOptions();
 
  const {bingo,reach}=lineStatus();
+
  const bset=new Set(bingo.flat());
  const rset=new Set(reach.flat());
 
  $("board").innerHTML="";
+
  let matches=0;
 
  state.cells.forEach((cell,i)=>{
   const b=document.createElement("button");
+
   b.className="cell "+cell.type;
 
   if(cell.open){
    b.classList.add("open");
   }
 
-  if(cell.open&&state.last===i){
+  if(
+   cell.open &&
+   state.last===i
+  ){
    b.classList.add("last");
   }
 
-  if(!cell.open&&rset.has(i)){
+  if(
+   !cell.open &&
+   rset.has(i)
+  ){
    b.classList.add("reach");
   }
 
-  if(cell.open&&bset.has(i)){
+  if(
+   cell.open &&
+   bset.has(i)
+  ){
    b.classList.add("bingo");
   }
 
@@ -724,10 +1293,12 @@ function render(){
 
   b.textContent=cell.name;
   b.onclick=()=>tap(i);
+
   $("board").appendChild(b);
  });
 
- $("searchCount").textContent=searchValue
+ $("searchCount").textContent=
+  searchValue
   ?`「${searchValue}」の未開封マス：${matches}枚`
   :"未開封のスタッフマスが青く光ります";
 
@@ -739,25 +1310,22 @@ function render(){
   `開封 ${opened}/64 ｜ `+
   `リーチ ${reach.length} ｜ `+
   `ビンゴ ${bingo.length}`+
-  (bingo.length===18?" 🎉 ALL BINGO!":"");
+  (bingo.length===18
+   ?" 🎉 ALL BINGO!"
+   :"");
 
- $("chosen").textContent=state.started
+ $("chosen").textContent=
+  state.started
   ?`💗 推しスタッフ：${state.favorite}`
   :"💗 推しスタッフを選んでゲーム開始！";
 
  $("regenerate").disabled=state.started;
  $("start").disabled=state.started;
 
- $("start").textContent=state.started
+ $("start").textContent=
+  state.started
   ?"🔒 ゲーム開始済み"
   :"💗 推しを選んで開始";
-
- $("bradButton").disabled=
-  !state.started||state.bradUsed;
-
- $("bradButton").title=state.bradUsed
-  ?"ブラッドさんイベント実行済み"
-  :"突然のブラッドさん";
 
  for(const [id,key,num] of [
   ["hold1","first","①"],
@@ -767,7 +1335,8 @@ function render(){
   const b=$(id);
 
   b.classList.toggle(
-   "active",e.held&&!e.done
+   "active",
+   e.held&&!e.done
   );
 
   b.disabled=!e.held||e.done;
@@ -778,16 +1347,30 @@ function render(){
     ?`✨ イベント保留${num}（再開）`
     :`イベント保留${num}`;
  }
+
+ updateBradTimer();
+ updateBackupInfo();
 }
 
+/* =========================
+   パネル操作
+========================= */
+
 function tap(i){
- if(!state.started||modalOpen)return;
+ if(
+  !state.started ||
+  modalOpen
+ )return;
 
  const c=state.cells[i];
 
- // 封印中は隠しステーションも開けない
- if(c.type==="pink"||c.type==="gray"){
-  alert("このマスはイベントで解放されます！");
+ if(
+  c.type==="pink" ||
+  c.type==="gray"
+ ){
+  alert(
+   "このマスはイベントで解放されます！"
+  );
   return;
  }
 
@@ -805,33 +1388,23 @@ function tap(i){
   evaluateEvents();
  }
 
- if(!modalOpen){
-  showBingoIfNew(before);
- }
+ showBingoIfNew(before);
 }
 
-function showBingoIfNew(before){
- const after=lineStatus().bingo.length;
-
- if(after>before){
-  $("bingoText").textContent=after===18
-   ?"ALL BINGO!"
-   :"BINGO!";
-
-  $("bingoEffect").classList.add("show");
- }
-}
-
-$("bingoEffect").onclick=()=>{
- $("bingoEffect").classList.remove("show");
-};
+/* =========================
+   推しイベント画面
+========================= */
 
 function openEvent(key){
  const e=state.events[key];
 
- if(!e.triggered||e.done)return;
+ if(
+  !e.triggered ||
+  e.done
+ )return;
 
  const first=key==="first";
+
  const name=first
   ?state.favorite
   :state.secret;
@@ -846,9 +1419,13 @@ function openEvent(key){
    :"✨ 今日から推しスタッフ！",
 
   `<div class="bigName">${name}</div>
-   <div class="bigMessage">${message}</div>
-   <p>スタッフ本人にスマホを見せて<br>
-   押してもらってね！</p>`,
+   <div class="bigMessage">
+   ${message}
+   </div>
+   <p>
+   スタッフ本人にスマホを見せて<br>
+   押してもらってね！
+   </p>`,
 
   [
    {
@@ -869,6 +1446,7 @@ function openEvent(key){
 
 function holdEvent(key){
  state.events[key].held=true;
+
  save();
  closeModal();
  render();
@@ -877,6 +1455,7 @@ function holdEvent(key){
 
 function executeEvent(key){
  const e=state.events[key];
+
  if(e.done)return;
 
  const target=key==="first"
@@ -888,8 +1467,11 @@ function executeEvent(key){
     ?"unlockedPink"
     :"unlockedGray";
 
-   // Bイベントで仕込まれたステーションを優先
-   c.name=c.hiddenStation||pick(AREAS);
+   // 隠しステーションを上書きしない
+   c.name=
+    c.hiddenStation ||
+    pick(AREAS);
+
    c.open=false;
   }
  }
@@ -903,13 +1485,17 @@ function executeEvent(key){
 
  showModal(
   "🎉 パネル解放！",
+
   `<div class="bigMessage">
    ${key==="first"?"ピンク":"グレー"}の
    8マスが<br>
    地名パネルに変わりました！
    </div>
-   <p>Bイベントの隠しステーションがある場合は<br>
-   その名前が表示されます。</p>`,
+   <p>
+   隠しステーションがある場合は<br>
+   その名前が表示されます。
+   </p>`,
+
   [{
    label:"ビンゴに戻る",
    action:()=>{
@@ -921,19 +1507,28 @@ function executeEvent(key){
  );
 }
 
-// ブラッドさんイベント
+/* =========================
+   Bイベント
+========================= */
+
 function openBrad(){
  if(
-  !state.started||
-  state.bradUsed||
+  !state.started ||
+  bradRemaining()>0 ||
   modalOpen
  )return;
 
  showModal(
   "🟠 突然のブラッドさん。",
+
   `<div class="bigMessage">
    ボタンを押してもらいますか？
-   </div>`,
+   </div>
+   <p>
+   イベント実行後は24時間<br>
+   Bボタンを使用できません。
+   </p>`,
+
   [
    {
     label:"はい",
@@ -943,8 +1538,14 @@ function openBrad(){
     label:"いいえ",
     className:"modalButton defer",
     action:executeBradNo
+   },
+   {
+    label:"戻る",
+    className:"modalButton defer",
+    action:closeModal
    }
   ],
+
   "bradModal"
  );
 }
@@ -952,10 +1553,12 @@ function openBrad(){
 function showBradPush(){
  showModal(
   "🟠 ブラッドさん！",
+
   `<div class="bigMessage">
    未開封のマスを<br>
    1枚解放してください！
    </div>`,
+
   [
    {
     label:"推す！",
@@ -968,13 +1571,17 @@ function showBradPush(){
     action:closeModal
    }
   ],
+
   "bradModal"
  );
 }
 
-// 「はい」：1枚をオレンジで開封
+/* =========================
+   Bイベント「はい」
+========================= */
+
 function executeBradYes(){
- if(state.bradUsed)return;
+ if(bradRemaining()>0)return;
 
  const candidates=[];
 
@@ -989,8 +1596,15 @@ function executeBradYes(){
  });
 
  if(!candidates.length){
-  alert("解放できるマスがありません。");
-  closeModal();
+  showModal(
+   "解放できません",
+   "<p>未開封の対象マスがありません。</p>",
+   [{
+    label:"戻る",
+    action:closeModal
+   }],
+   "bradModal"
+  );
   return;
  }
 
@@ -1000,8 +1614,9 @@ function executeBradYes(){
 
  c.open=true;
  c.brad=true;
+
  state.last=null;
- state.bradUsed=true;
+ state.bradLastUsed=Date.now();
 
  save();
  closeModal();
@@ -1009,11 +1624,16 @@ function executeBradYes(){
 
  showModal(
   "🟠 ブラッドさんの力！",
+
   `<div class="bigMessage">
    ${c.name}<br>
    1マス解放！
    </div>
-   <p>解放されたマスはオレンジ色になります。</p>`,
+   <p>
+   オレンジ色で固定されます。<br>
+   次のBイベントは24時間後！
+   </p>`,
+
   [{
    label:"ビンゴに戻る",
    action:()=>{
@@ -1023,14 +1643,17 @@ function executeBradYes(){
     showBingoIfNew(before);
    }
   }],
+
   "bradModal"
  );
 }
 
-// 「いいえ」：ピンク・グレー・その他を
-// それぞれ1枚ずつステーションに変更
+/* =========================
+   Bイベント「いいえ」
+========================= */
+
 function executeBradNo(){
- if(state.bradUsed)return;
+ if(bradRemaining()>0)return;
 
  const pink=[];
  const gray=[];
@@ -1039,46 +1662,42 @@ function executeBradNo(){
  state.cells.forEach((c,i)=>{
   if(c.open)return;
 
-  if(c.type==="pink"){
+  if(
+   c.type==="pink" ||
+   c.type==="unlockedPink"
+  ){
    pink.push(i);
-  }else if(c.type==="gray"){
+  }else if(
+   c.type==="gray" ||
+   c.type==="unlockedGray"
+  ){
    gray.push(i);
   }else if(
-   c.type==="staff"||
-   c.type==="unlockedPink"||
-   c.type==="unlockedGray"||
+   c.type==="staff" ||
    c.type==="station"
   ){
    other.push(i);
   }
  });
 
- // すでにイベント解放済みの場合も
- // 対応する色の未開封マスを候補にする
- if(!pink.length){
-  state.cells.forEach((c,i)=>{
-   if(!c.open&&c.type==="unlockedPink"){
-    pink.push(i);
-   }
-  });
- }
-
- if(!gray.length){
-  state.cells.forEach((c,i)=>{
-   if(!c.open&&c.type==="unlockedGray"){
-    gray.push(i);
-   }
-  });
- }
-
- if(!pink.length||!gray.length||!other.length){
+ if(
+  !pink.length ||
+  !gray.length ||
+  !other.length
+ ){
   showModal(
    "変換できません",
-   "<p>必要な未開封マスが足りません。</p>",
+
+   `<p>
+   ピンク・グレー・通常の<br>
+   未開封マスがそれぞれ必要です。
+   </p>`,
+
    [{
     label:"戻る",
     action:closeModal
    }],
+
    "bradModal"
   );
   return;
@@ -1086,47 +1705,37 @@ function executeBradNo(){
 
  const selected=[
   pick(pink),
-  pick(gray)
+  pick(gray),
+  pick(other)
  ];
 
- const otherCandidates=other.filter(
-  i=>!selected.includes(i)
- );
-
- if(!otherCandidates.length){
-  showModal(
-   "変換できません",
-   "<p>通常の未開封マスがありません。</p>",
-   [{
-    label:"戻る",
-    action:closeModal
-   }],
-   "bradModal"
-  );
-  return;
- }
-
- selected.push(pick(otherCandidates));
-
- const stationNames=shuffle(STATIONS).slice(0,3);
+ const stationNames=
+  shuffle(STATIONS).slice(0,3);
 
  selected.forEach((i,n)=>{
   const c=state.cells[i];
   const station=stationNames[n];
 
-  if(c.type==="pink"||c.type==="gray"){
-   // 封印の表示を維持し、内部だけ変更
+  if(
+   c.type==="pink" ||
+   c.type==="gray"
+  ){
+   // 封印のまま内部に名前を保存
    c.hiddenStation=station;
   }else{
-   // 通常マスはその場で表示を変更
+   // 解放済みの色付きマス、
+   // または通常マスはすぐ表示
    c.name=station;
-   c.type="station";
+
+   if(c.type==="staff"){
+    c.type="station";
+   }
   }
 
   c.open=false;
  });
 
- state.bradUsed=true;
+ state.bradLastUsed=Date.now();
  state.last=null;
 
  save();
@@ -1135,18 +1744,22 @@ function executeBradNo(){
 
  showModal(
   "🟠 ブラッドさんの置き土産！",
+
   `<div class="bigMessage">
    3マスがステーションに変化！
    </div>
    <p>
-    ピンク1枚・グレー1枚は<br>
-    封印の中に隠されています。<br>
-    もう1枚は盤面に表示されます。
+   ピンク系1枚・グレー系1枚・<br>
+   通常1枚をランダムに選びました。
    </p>
    <p>
-    封印中の2枚は推しイベント達成後に<br>
-    ステーション名が現れます。
+   封印中のマスは見た目を維持。<br>
+   推しイベントで正体が現れます。
+   </p>
+   <p>
+   次のBイベントは24時間後！
    </p>`,
+
   [{
    label:"ビンゴに戻る",
    action:()=>{
@@ -1155,9 +1768,261 @@ function executeBradNo(){
     evaluateEvents();
    }
   }],
+
   "bradModal"
  );
 }
+
+/* =========================
+   リセット
+========================= */
+
+function showResetConfirm(){
+ if(modalOpen)return;
+
+ showModal(
+  "⚠️ カードをリセット",
+
+  `<div class="bigMessage">
+   最初からやり直しますか？
+   </div>
+   <p>
+   開封状況・推し設定・イベント状態・<br>
+   Bボタンの24時間制限を初期化します。
+   </p>
+   <p>
+   リセット直前の状態は<br>
+   バックアップとして保存します。
+   </p>`,
+
+  [
+   {
+    label:"リセットする",
+    className:"modalButton danger",
+    action:executeReset
+   },
+   {
+    label:"キャンセル",
+    className:"modalButton defer",
+    action:closeModal
+   }
+  ]
+ );
+}
+
+function executeReset(){
+ // 必ず現在のカードを退避
+ if(!saveBeforeReset()){
+  return;
+ }
+
+ // 自動バックアップは消さない
+ state=makeCard();
+ searchValue="";
+ pendingBingo=false;
+
+ save();
+ closeModal();
+ render();
+
+ showModal(
+  "🔄 リセット完了",
+
+  `<p>
+   新しいカードになりました。
+   </p>
+   <p>
+   間違えてリセットした場合は<br>
+   下の「ロード」から<br>
+   「リセット直前」を選んでください。
+   </p>`,
+
+  [{
+   label:"OK",
+   action:closeModal
+  }]
+ );
+}
+
+/* =========================
+   ロード
+========================= */
+
+function showLoadMenu(){
+ if(modalOpen)return;
+
+ const auto=getAutoBackup();
+ const reset=getResetBackup();
+
+ const hasAuto=
+  auto&&validState(auto.data);
+
+ const hasReset=
+  reset&&validState(reset.data);
+
+ if(!hasAuto&&!hasReset){
+  showModal(
+   "📂 ロード",
+
+   "<p>復元できるバックアップがありません。</p>",
+
+   [{
+    label:"閉じる",
+    action:closeModal
+   }]
+  );
+  return;
+ }
+
+ const buttons=[];
+
+ if(hasAuto){
+  buttons.push({
+   label:"💾 12時間バックアップから復元",
+   className:"modalButton restore",
+   action:()=>confirmRestore(
+    "auto",
+    auto
+   )
+  });
+ }
+
+ if(hasReset){
+  buttons.push({
+   label:"↩️ リセット直前に戻す",
+   className:"modalButton restore",
+   action:()=>confirmRestore(
+    "reset",
+    reset
+   )
+  });
+ }
+
+ buttons.push({
+  label:"キャンセル",
+  className:"modalButton defer",
+  action:closeModal
+ });
+
+ showModal(
+  "📂 ロードするデータを選択",
+
+  `<p>
+   <b>12時間バックアップ</b><br>
+   ${hasAuto
+    ?formatDate(auto.savedAt)
+    :"保存なし"}
+   </p>
+
+   <p>
+   <b>リセット直前</b><br>
+   ${hasReset
+    ?formatDate(reset.savedAt)
+    :"保存なし"}
+   </p>
+
+   <p>
+   復元すると現在のカードは<br>
+   選んだ時点の状態に戻ります。
+   </p>`,
+
+  buttons
+ );
+}
+
+function confirmRestore(type,backup){
+ if(!backup||!validState(backup.data)){
+  alert("バックアップが読み込めません。");
+  return;
+ }
+
+ const label=type==="auto"
+  ?"12時間バックアップ"
+  :"リセット直前";
+
+ showModal(
+  "⚠️ 復元の確認",
+
+  `<div class="bigMessage">
+   ${label}に戻しますか？
+   </div>
+   <p>
+   保存日時：<br>
+   ${formatDate(backup.savedAt)}
+   </p>
+   <p>
+   現在のカードの状態は<br>
+   この保存時点に置き換わります。
+   </p>
+   <p>
+   Bボタンの使用時刻も復元されます。
+   </p>`,
+
+  [
+   {
+    label:"この状態に復元する",
+    className:"modalButton restore",
+    action:()=>executeRestore(type)
+   },
+   {
+    label:"キャンセル",
+    className:"modalButton defer",
+    action:closeModal
+   }
+  ]
+ );
+}
+
+function executeRestore(type){
+ // 確認時からデータが変わった場合も
+ // 保存済みの最新内容を参照
+ const backup=type==="auto"
+  ?getAutoBackup()
+  :getResetBackup();
+
+ if(!backup||!validState(backup.data)){
+  alert("バックアップが見つかりません。");
+  return;
+ }
+
+ state=clone(backup.data);
+
+ if(typeof state.bradLastUsed!=="number"){
+  state.bradLastUsed=0;
+ }
+
+ searchValue="";
+ pendingBingo=false;
+
+ // バックアップそのものは保持
+ save();
+ closeModal();
+ render();
+
+ showModal(
+  "📂 ロード完了！",
+
+  `<div class="bigMessage">
+   カードを復元しました！
+   </div>
+   <p>
+   ${formatDate(backup.savedAt)}<br>
+   の状態に戻っています。
+   </p>`,
+
+  [{
+   label:"ビンゴに戻る",
+   action:()=>{
+    closeModal();
+    render();
+   }
+  }]
+ );
+}
+
+/* =========================
+   ボタン接続
+========================= */
 
 $("search").onchange=e=>{
  searchValue=e.target.value;
@@ -1169,6 +2034,7 @@ $("regenerate").onclick=()=>{
 
  state=makeCard();
  searchValue="";
+
  save();
  render();
 };
@@ -1185,13 +2051,64 @@ $("hold2").onclick=()=>{
 
 $("bradButton").onclick=openBrad;
 
-state=load();
+$("resetButton").onclick=showResetConfirm;
+
+$("loadButton").onclick=showLoadMenu;
+
+/* =========================
+   起動
+========================= */
+
+state=loadState();
+
+// 最初にバックアップがなければ作成
+if(!getAutoBackup()){
+ autoBackup(true);
+}
+
+// 12時間経過していれば更新
+checkAutoBackup();
+
 render();
 
+// 画面を開いている間は
+// 1分ごとに自動バックアップを確認
+setInterval(()=>{
+ checkAutoBackup();
+},60000);
+
+// Bボタン残り時間は1秒ごとに更新
+setInterval(()=>{
+ updateBradTimer();
+},1000);
+
+// タブを再表示したときにも確認
+document.addEventListener(
+ "visibilitychange",
+ ()=>{
+  if(!document.hidden){
+   checkAutoBackup();
+   updateBradTimer();
+  }
+ }
+);
+
+// ページに戻ったときも確認
+window.addEventListener("focus",()=>{
+ checkAutoBackup();
+ updateBradTimer();
+});
+
+// 保存前の未処理イベントを再表示
 if(state.started){
  const pending=["first","second"].find(key=>{
   const e=state.events[key];
-  return e.triggered&&!e.done&&!e.held;
+
+  return (
+   e.triggered &&
+   !e.done &&
+   !e.held
+  );
  });
 
  if(pending){
