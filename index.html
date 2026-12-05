@@ -86,6 +86,7 @@ button:disabled{opacity:.45;cursor:default}
 .cell.gray{background:#77737e;color:#fff}
 .cell.unlockedPink{background:#ffe2f3;color:#71385c}
 .cell.unlockedGray{background:#dedbe5;color:#484050}
+.cell.station{background:#fff5d8;color:#5b451c}
 .cell.open{background:#51c886;color:#153d2c}
 .cell.last{background:#ffdc5a;color:#4d3500}
 .cell.reach{background:#a37cde;color:white}
@@ -282,7 +283,7 @@ button:disabled{opacity:.45;cursor:default}
 <body>
 
 <div id="app">
- <div id="version">η</div>
+ <div id="version">θ</div>
  <div id="content">
   <div id="topSpace"></div>
 
@@ -343,7 +344,7 @@ button:disabled{opacity:.45;cursor:default}
 <script>
 "use strict";
 
-const STORAGE_KEY="ark9_staff_bingo_eta_v1";
+const STORAGE_KEY="ark9_staff_bingo_theta_v1";
 
 const STAFF=[
  "野田さん",
@@ -363,7 +364,6 @@ const STAFF=[
  "マークさん"
 ];
 
-// 検索・推し選択用の五十音順
 const STAFF_ORDER=[
  "遠藤さん",
  "大島さん",
@@ -397,6 +397,13 @@ const AREAS=[
  "大宮","西新宿","千駄ヶ谷"
 ];
 
+// Bイベント専用ステーション
+const STATIONS=[
+ "五反田","新橋","麻布十番","南青山",
+ "三軒茶屋","自由が丘","千歳船橋",
+ "大森","北千束","塩浜","笹塚"
+];
+
 const $=id=>document.getElementById(id);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 
@@ -427,21 +434,17 @@ function makeCard(){
  const names=[];
  const regular=STAFF.filter(n=>n!=="マークさん");
 
- // マークさん以外14名を最低2枚
  for(const n of regular){
   names.push(n,n);
  }
 
- // マークさんは1枚固定
  names.push("マークさん");
 
- // 今日から推し候補を2名以上確保
  const eligible=shuffle(
   regular.filter(n=>n!=="萩原さん")
  );
  names.push(eligible[0],eligible[1]);
 
- // 残り17枚をランダム抽選
  while(names.length<48){
   names.push(pick(regular));
  }
@@ -454,12 +457,9 @@ function makeCard(){
   for(let c=0;c<8;c++){
    let type="staff";
 
-   // 左上から右下はグレー
    if(r===c){
     type="gray";
-   }
-   // 右上から左下はピンク
-   else if(r+c===7){
+   }else if(r+c===7){
     type="pink";
    }
 
@@ -468,14 +468,16 @@ function makeCard(){
      type,
      name:mixed[k++],
      open:false,
-     brad:false
+     brad:false,
+     hiddenStation:null
     });
    }else{
     cells.push({
      type,
      name:type==="pink"?"♥":"？？？",
      open:false,
-     brad:false
+     brad:false,
+     hiddenStation:null
     });
    }
   }
@@ -710,7 +712,6 @@ function render(){
    b.classList.add("brad");
   }
 
-  // 検索対象はスタッフだけ
   if(
    searchValue &&
    cell.type==="staff" &&
@@ -784,12 +785,12 @@ function tap(i){
 
  const c=state.cells[i];
 
+ // 封印中は隠しステーションも開けない
  if(c.type==="pink"||c.type==="gray"){
   alert("このマスはイベントで解放されます！");
   return;
  }
 
- // ブラッドさんのオレンジマスは固定
  if(c.brad)return;
 
  const before=lineStatus().bingo.length;
@@ -887,7 +888,8 @@ function executeEvent(key){
     ?"unlockedPink"
     :"unlockedGray";
 
-   c.name=pick(AREAS);
+   // Bイベントで仕込まれたステーションを優先
+   c.name=c.hiddenStation||pick(AREAS);
    c.open=false;
   }
  }
@@ -904,10 +906,10 @@ function executeEvent(key){
   `<div class="bigMessage">
    ${key==="first"?"ピンク":"グレー"}の
    8マスが<br>
-   笹塚エリアの地名に変わりました！
+   地名パネルに変わりました！
    </div>
-   <p>地名は重複あり。<br>
-   通常のマスとして開封できます。</p>`,
+   <p>Bイベントの隠しステーションがある場合は<br>
+   その名前が表示されます。</p>`,
   [{
    label:"ビンゴに戻る",
    action:()=>{
@@ -940,7 +942,7 @@ function openBrad(){
    {
     label:"いいえ",
     className:"modalButton defer",
-    action:closeModal
+    action:executeBradNo
    }
   ],
   "bradModal"
@@ -958,7 +960,7 @@ function showBradPush(){
    {
     label:"推す！",
     className:"push bradPush",
-    action:executeBrad
+    action:executeBradYes
    },
    {
     label:"やめる",
@@ -970,10 +972,10 @@ function showBradPush(){
  );
 }
 
-function executeBrad(){
+// 「はい」：1枚をオレンジで開封
+function executeBradYes(){
  if(state.bradUsed)return;
 
- // 封印中のピンク・グレーを除外
  const candidates=[];
 
  state.cells.forEach((c,i)=>{
@@ -1019,6 +1021,138 @@ function executeBrad(){
     evaluateEvents();
     render();
     showBingoIfNew(before);
+   }
+  }],
+  "bradModal"
+ );
+}
+
+// 「いいえ」：ピンク・グレー・その他を
+// それぞれ1枚ずつステーションに変更
+function executeBradNo(){
+ if(state.bradUsed)return;
+
+ const pink=[];
+ const gray=[];
+ const other=[];
+
+ state.cells.forEach((c,i)=>{
+  if(c.open)return;
+
+  if(c.type==="pink"){
+   pink.push(i);
+  }else if(c.type==="gray"){
+   gray.push(i);
+  }else if(
+   c.type==="staff"||
+   c.type==="unlockedPink"||
+   c.type==="unlockedGray"||
+   c.type==="station"
+  ){
+   other.push(i);
+  }
+ });
+
+ // すでにイベント解放済みの場合も
+ // 対応する色の未開封マスを候補にする
+ if(!pink.length){
+  state.cells.forEach((c,i)=>{
+   if(!c.open&&c.type==="unlockedPink"){
+    pink.push(i);
+   }
+  });
+ }
+
+ if(!gray.length){
+  state.cells.forEach((c,i)=>{
+   if(!c.open&&c.type==="unlockedGray"){
+    gray.push(i);
+   }
+  });
+ }
+
+ if(!pink.length||!gray.length||!other.length){
+  showModal(
+   "変換できません",
+   "<p>必要な未開封マスが足りません。</p>",
+   [{
+    label:"戻る",
+    action:closeModal
+   }],
+   "bradModal"
+  );
+  return;
+ }
+
+ const selected=[
+  pick(pink),
+  pick(gray)
+ ];
+
+ const otherCandidates=other.filter(
+  i=>!selected.includes(i)
+ );
+
+ if(!otherCandidates.length){
+  showModal(
+   "変換できません",
+   "<p>通常の未開封マスがありません。</p>",
+   [{
+    label:"戻る",
+    action:closeModal
+   }],
+   "bradModal"
+  );
+  return;
+ }
+
+ selected.push(pick(otherCandidates));
+
+ const stationNames=shuffle(STATIONS).slice(0,3);
+
+ selected.forEach((i,n)=>{
+  const c=state.cells[i];
+  const station=stationNames[n];
+
+  if(c.type==="pink"||c.type==="gray"){
+   // 封印の表示を維持し、内部だけ変更
+   c.hiddenStation=station;
+  }else{
+   // 通常マスはその場で表示を変更
+   c.name=station;
+   c.type="station";
+  }
+
+  c.open=false;
+ });
+
+ state.bradUsed=true;
+ state.last=null;
+
+ save();
+ closeModal();
+ render();
+
+ showModal(
+  "🟠 ブラッドさんの置き土産！",
+  `<div class="bigMessage">
+   3マスがステーションに変化！
+   </div>
+   <p>
+    ピンク1枚・グレー1枚は<br>
+    封印の中に隠されています。<br>
+    もう1枚は盤面に表示されます。
+   </p>
+   <p>
+    封印中の2枚は推しイベント達成後に<br>
+    ステーション名が現れます。
+   </p>`,
+  [{
+   label:"ビンゴに戻る",
+   action:()=>{
+    closeModal();
+    render();
+    evaluateEvents();
    }
   }],
   "bradModal"
