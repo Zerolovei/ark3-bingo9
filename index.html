@@ -1,143 +1,234 @@
-
-/* =====================================
-   κ版追加更新
-   今日から推し・最多パネル争奪戦
-   既存カードと開封状態を維持
-===================================== */
-
-// 現在のカードから候補者を確定する
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARK9 第九回スタッフビンゴ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#25163f;color:white;font-family:system-ui,'Yu Gothic',sans-serif}button,select{font:inherit}button{cursor:pointer;border:0;font-weight:700}button:disabled{opacity:.5;cursor:default}
+#app{width:min(100%,600px);min-height:100svh;margin:auto;background:#24163e url('./bac.png') center top/100% 100% no-repeat;padding:0 8px 20px;display:flex;flex-direction:column}#version{position:absolute;right:max(10px,calc((100vw - 600px)/2 + 10px));top:7px;font-size:26px;color:#e6c4ff;font-weight:900}#topSpace{height:clamp(135px,25vw,185px);flex-shrink:0}#game,#manage{background:#241849d9;border:1px solid #ffffff66;border-radius:15px;padding:10px 7px;box-shadow:0 4px 15px #0005}#status,#chosen{text-align:center;font-weight:bold;font-size:13px;padding:6px}#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}.cell{aspect-ratio:1;min-width:0;border:1px solid #fff9;border-radius:5px;background:white;color:#352642;padding:2px 1px;font-size:clamp(9px,2vw,14px);line-height:1.1;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:center;text-align:center}.cell.pink{background:#f6bde2;color:#78315d}.cell.gray{background:#7d7983;color:white}.cell.unlockedPink{background:#ffe0f2}.cell.unlockedGray{background:#ddd9e7}.cell.station{background:#fff1c9}.cell.open{background:#53c98b;color:#143b28}.cell.last{background:#ffdc57;color:#4a3400}.cell.reach{background:#9c77da;color:white}.cell.bingo{background:#f777b7;color:#42152d}.cell.brad{background:#ff9b30!important;color:#462300!important}.cell.searchHit{background:#3eb7ff!important;color:#063457!important;outline:2px solid white;outline-offset:-2px}.cell.challenge{background:#ffe39a!important;color:#4a3000!important;border:2px solid #db9224}.cell.blackout{background:#090909!important;color:#777!important;border-color:#333!important}#searchPanel{margin:9px 0;background:#fff;color:#37294c;border-radius:11px;padding:9px}#searchPanel label{display:block;font-size:13px;font-weight:bold;margin-bottom:5px}#search{width:100%;padding:9px;border-radius:8px;border:1px solid #bcb0d0;background:white;color:#352642}#searchCount{font-size:11px;color:#665677;text-align:center;margin-top:5px}#buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}.action{padding:10px 4px;min-height:43px;border-radius:10px;background:white;color:#49335f;font-size:12px}.regen{background:#a67ce7;color:white}.hold{background:#77717f;color:white}.hold.active{background:#ffd452;color:#513400}#hint{text-align:center;font-size:11px;line-height:1.6}#bottomSpace{flex:1;min-height:250px}#manage{text-align:center;padding:14px;margin-top:12px}#manage h3{margin:0 0 10px}#backupInfo{background:#ffffff18;padding:11px;border-radius:10px;font-size:12px;line-height:1.9}#manageButtons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.manageButton{min-height:56px;border-radius:11px}#loadButton{background:#adddff;color:#174367}#resetButton{background:#ffb5c1;color:#702c3b}#manageNote{font-size:11px;line-height:1.6}#bradButton{position:fixed;right:12px;bottom:18px;z-index:10;width:57px;height:57px;border-radius:50%;background:linear-gradient(135deg,#ffd167,#ef7f25);border:3px solid #fff0a7;color:#5c2900;font-size:29px;box-shadow:0 3px 14px #0007}#bradTimer{position:fixed;right:7px;bottom:80px;z-index:10;background:#251532e9;padding:6px;border-radius:8px;font-size:11px;text-align:center;white-space:pre-line;display:none}#overlay{position:fixed;inset:0;z-index:50;background:#0b071ae8;display:none;align-items:center;justify-content:center;padding:12px}#overlay.show{display:flex}#modal{width:min(100%,450px);max-height:94svh;overflow-y:auto;background:white;color:#39264b;border-radius:22px;padding:21px 15px;text-align:center}#modal.pink{background:#ffe7f5}#modal.gray{background:#ebe8f2}#modal.bradModal{background:#fff0d5}#modal.reachModal{background:#f2e9ff}#modal.finalModal{background:#fff2d8}#modal h2{margin:0 0 12px;font-size:22px}#modal p{line-height:1.6}#modal select{width:100%;padding:12px;border-radius:12px;margin:10px 0}.bigName{font-size:clamp(30px,8vw,44px);font-weight:900;margin:17px 0}.bigMessage{font-size:clamp(22px,6vw,30px);font-weight:900;line-height:1.5}.modalButton{border-radius:12px;padding:13px 16px;background:#9255d0;color:white;margin:6px}.push{display:block;width:100%;min-height:105px;border-radius:18px;background:linear-gradient(135deg,#f25ca7,#9b58e0);color:white;font-size:clamp(35px,10vw,52px);margin:18px 0 10px}.bradPush{background:linear-gradient(135deg,#ffca53,#f17b26);color:#572700}.defer{background:#77717f;color:white}.danger{background:#d84c68;color:white}.restore{background:#3285c6;color:white}.choice{display:block;width:100%;padding:17px 10px;margin:10px 0;border-radius:13px;font-size:19px}.choice.first{background:#f5a5cf;color:#5d2348}.choice.second{background:#c7a9f3;color:#402569}.choice.random{background:#ffcf72;color:#624000}.approve{background:#3ab77c;color:white;font-size:27px;min-height:85px;width:100%;border-radius:14px;margin:12px 0 6px}.reject{background:#272329;color:white;font-size:22px;min-height:65px;width:100%;border-radius:14px;margin:6px 0}.progress{display:flex;gap:8px;justify-content:center;margin:16px 0}.progress span{padding:10px 15px;border-radius:10px;background:#d8d1e0;font-weight:bold}.progress span.done{background:#ef9cc5;color:#592445}#bingoEffect{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:#2b0649ce;cursor:pointer}#bingoEffect.show{display:flex}#bingoText{font-size:clamp(65px,17vw,130px);font-weight:1000;color:#fff1a2;text-shadow:0 0 12px #fff,0 0 30px #ff79c8,0 0 55px #ff3c9f;animation:bingoPop .8s ease-in-out infinite alternate}@keyframes bingoPop{from{transform:scale(.92) rotate(-3deg)}to{transform:scale(1.1) rotate(3deg)}}
+</style>
+</head>
+<body>
+<div id="app"><div id="version">λ</div><div id="topSpace"></div><section id="game"><div id="status"></div><div id="board"></div><div id="chosen"></div><div id="searchPanel"><label for="search">🔎 スタッフ検索</label><select id="search"><option value="">スタッフを選択</option></select><div id="searchCount"></div></div><div id="buttons"><button id="regenerate" class="action regen">🔄 カード再生成</button><button id="start" class="action">💗 推しを選んで開始</button><button id="hold1" class="action hold">イベント保留①</button><button id="hold2" class="action hold">イベント保留②</button></div><p id="hint">リーチになったら最後の1マスを選択！<br>推しチャレンジかランダムでビンゴを目指そう！</p></section><div id="bottomSpace"></div><section id="manage"><h3>💾 セーブ・ロード管理</h3><div id="backupInfo"></div><div id="manageButtons"><button id="loadButton" class="manageButton">📂 ロード</button><button id="resetButton" class="manageButton">🔄 リセット</button></div><p id="manageNote">12時間ごとに自動バックアップ。<br>リセットしてもバックアップは残ります。</p></section></div>
+<div id="bradTimer"></div><button id="bradButton" title="突然のブラッドさん">B</button>
+<div id="overlay"><div id="modal"><h2 id="modalTitle"></h2><div id="modalBody"></div><div id="modalActions"></div></div></div>
+<div id="bingoEffect"><div id="bingoText">BINGO!</div></div>
+<script>
+'use strict';
+const STORAGE_KEY='ark9_staff_bingo_iota_v1';
+const AUTO_BACKUP_KEY='ark9_staff_bingo_auto_backup_v1';
+const RESET_BACKUP_KEY='ark9_staff_bingo_reset_backup_v1';
+const BACKUP_INTERVAL=12*60*60*1000;
+const BRAD_COOLDOWN=24*60*60*1000;
+const STAFF=['野田さん','矢田部さん','斎藤さん','松井さん','福島さん','長谷川さん','萩原さん','川田さん','大島さん','金子さん','遠藤さん','田中さん','竹島さん','内藤さん','マークさん'];
+const STAFF_ORDER=['遠藤さん','大島さん','金子さん','川田さん','斎藤さん','竹島さん','田中さん','内藤さん','野田さん','長谷川さん','萩原さん','福島さん','マークさん','松井さん','矢田部さん'];
+const AREAS=['笹塚','幡ヶ谷','初台','西原','大山','上原','元代々木','代々木','富ヶ谷','松濤','神山町','南台','方南町','堀之内','和田','弥生町','中野本町','渋谷本町','松原','羽根木','大原','北沢','代田','永福','和泉','大宮','西新宿','千駄ヶ谷'];
+const STATIONS=['五反田','新橋','麻布十番','南青山','三軒茶屋','自由が丘','千歳船橋','大森','北千束','塩浜','笹塚'];
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const clone=x=>JSON.parse(JSON.stringify(x));
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function readJSON(k){try{return JSON.parse(localStorage.getItem(k));}catch{return null;}}
+function writeJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{alert('保存できませんでした。ブラウザの空き容量を確認してください。');return false;}}
+function formatDate(t){return t?new Date(t).toLocaleString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'保存なし';}
+function formatRemaining(ms){const h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);return `${h}時間${m}分${s}秒`;}
+const LINES=[];
+for(let r=0;r<8;r++)LINES.push(Array.from({length:8},(_,c)=>r*8+c));
+for(let c=0;c<8;c++)LINES.push(Array.from({length:8},(_,r)=>r*8+c));
+LINES.push(Array.from({length:8},(_,i)=>i*8+i));
+LINES.push(Array.from({length:8},(_,i)=>i*8+7-i));
+let state,modalOpen=false,searchValue='',pendingBingo=false;
+function makeCard(){
+ const regular=STAFF.filter(n=>n!=='マークさん');
+ const names=[];
+ for(const n of regular)names.push(n,n);
+ names.push('マークさん');
+ const eligible=shuffle(regular.filter(n=>n!=='萩原さん'));
+ names.push(eligible[0],eligible[1]);
+ while(names.length<48)names.push(pick(regular));
+ const mixed=shuffle(names),cells=[];let k=0;
+ for(let r=0;r<8;r++)for(let c=0;c<8;c++){
+  const type=r===c?'gray':r+c===7?'pink':'staff';
+  cells.push({type,name:type==='staff'?mixed[k++]:type==='pink'?'♥':'？？？',open:false,brad:false,hiddenStation:null,blackout:false});
+ }
+ return {cells,favorite:null,secret:null,started:false,events:{first:{triggered:false,held:false,done:false},second:{triggered:false,held:false,done:false}},bradLastUsed:0,last:null,challenges:{},reachSeen:[],secretCandidates:[],secretCandidateCount:0,secretRaceVersion:1,version:'lambda'};
+}
+function validState(s){return !!(s&&Array.isArray(s.cells)&&s.cells.length===64&&s.events&&s.events.first&&s.events.second);}
+function staffCounts(s){const counts={};for(const c of s.cells)if(c.type==='staff'){const n=c.name==='クノウさん'?'田中さん':c.name;counts[n]=(counts[n]||0)+1;}return counts;}
 function prepareSecretRace(s){
- if(!s || !Array.isArray(s.cells))return;
-
- // すでに新ルールで設定済みなら変更しない
- if(s.secretRaceVersion===1)return;
-
- // 旧ルールでイベントが完了済みの場合は維持
- if(s.events?.second?.triggered ||
-    s.events?.second?.done){
-  s.secretRaceVersion=1;
-  return;
- }
-
- // スタッフ別のパネル枚数
- const counts={};
-
- for(const c of s.cells){
-  if(c.type==="staff"){
-   counts[c.name]=(counts[c.name]||0)+1;
-  }
- }
-
- // 最初の推しを除外
- const eligible=Object.keys(counts).filter(
-  name=>name!==s.favorite
- );
-
- const max=Math.max(
-  0,...eligible.map(name=>counts[name])
- );
-
- // 最多枚数のスタッフ全員を候補に
- s.secretCandidates=eligible.filter(
-  name=>counts[name]===max
- );
-
+ if(!s.started||!s.favorite)return;
+ if(s.secretRaceVersion===1&&Array.isArray(s.secretCandidates))return;
+ // 旧ルールで既にイベントが発生した場合だけ既存結果を保持
+ if(s.events.second.triggered||s.events.second.done){s.secretRaceVersion=1;s.secretCandidates=s.secret?[s.secret]:[];return;}
+ const counts=staffCounts(s),eligible=Object.keys(counts).filter(n=>n!==s.favorite);
+ const max=Math.max(0,...eligible.map(n=>counts[n]));
+ s.secretCandidates=eligible.filter(n=>counts[n]===max);
  s.secretCandidateCount=max;
-
- // 以前のランダム設定を解除
  s.secret=null;
-
  s.secretRaceVersion=1;
 }
-
-// 既存セーブデータの読み込み時にも適用
-const originalMigrateState=migrateState;
-
-migrateState=function(s){
- const result=originalMigrateState(s);
- if(result)prepareSecretRace(result);
- return result;
-};
-
-// 推しを選択してゲーム開始
-// 今日から推しは抽選しない
-chooseFavorite=function(name){
- if(state.started)return;
- if(!STAFF.includes(name))return;
- if(name==="マークさん")return;
-
- state.favorite=name;
- state.secret=null;
- state.started=true;
-
- prepareSecretRace(state);
-
- save();
- closeModal();
- render();
- processPending();
-};
-
-// スタッフの全パネル開封を判定
-function secretCandidateCompleted(name){
- const cells=state.cells.filter(
-  c=>c.type==="staff" && c.name===name
- );
-
- return cells.length>0 &&
-        cells.every(c=>c.open);
+function migrateState(s){
+ if(!validState(s))return null;
+ for(const c of s.cells){if(c.name==='クノウさん')c.name='田中さん';if(typeof c.blackout!=='boolean')c.blackout=false;if(typeof c.brad!=='boolean')c.brad=false;if(!('hiddenStation' in c))c.hiddenStation=null;}
+ if(s.favorite==='クノウさん')s.favorite='田中さん';
+ if(s.secret==='クノウさん')s.secret='田中さん';
+ if(typeof s.bradLastUsed!=='number')s.bradLastUsed=0;
+ if(!s.challenges||typeof s.challenges!=='object')s.challenges={};
+ if(!Array.isArray(s.reachSeen))s.reachSeen=[];
+ if(s.version!=='kappa'&&s.version!=='lambda')s.reachSeen=[];
+ prepareSecretRace(s);
+ s.version='lambda';return s;
 }
-
-// 今日から推しの決定とイベント判定
-evaluateEvents=function(){
- if(modalOpen || !state.started)return false;
-
- prepareSecretRace(state);
-
- const first=state.events.first;
- const second=state.events.second;
-
- // 今日から推し未決定の場合
- if(!state.secret && !second.triggered){
-  const candidates=state.secretCandidates||[];
-
-  // 最初に全マスが揃った候補を採用
-  const winner=candidates.find(
-   name=>secretCandidateCompleted(name)
-  );
-
-  if(winner){
-   state.secret=winner;
-   second.triggered=true;
-   second.held=false;
-   save();
-  }
- }
-
- // 最初の推しイベント
- if(!first.triggered &&
-    completed(state.favorite)){
-  first.triggered=true;
-  save();
-  openEvent("first");
-  return true;
- }
-
- // 今日から推しイベント
- if(second.triggered &&
-    !second.done &&
-    !second.held){
-  openEvent("second");
-  return true;
- }
-
+function loadState(){const saved=readJSON(STORAGE_KEY);return validState(saved)?migrateState(saved):makeCard();}
+function save(){writeJSON(STORAGE_KEY,state);updateBackupInfo();}
+function getAutoBackup(){return readJSON(AUTO_BACKUP_KEY);}
+function getResetBackup(){return readJSON(RESET_BACKUP_KEY);}
+function makeBackup(){return {savedAt:Date.now(),data:clone(state)};}
+function autoBackup(force=false){const old=getAutoBackup();if(!force&&old&&old.savedAt&&Date.now()-old.savedAt<BACKUP_INTERVAL)return false;const ok=writeJSON(AUTO_BACKUP_KEY,makeBackup());if(ok)updateBackupInfo();return ok;}
+function updateBackupInfo(){const a=getAutoBackup(),r=getResetBackup(),ha=a&&validState(a.data),hr=r&&validState(r.data);$('backupInfo').innerHTML='💾 自動バックアップ：'+(ha?formatDate(a.savedAt):'まだありません')+'<br>↩️ リセット直前：'+(hr?formatDate(r.savedAt):'まだありません');$('loadButton').disabled=!(ha||hr);}
+function showModal(title,html,buttons,kind=''){
+ modalOpen=true;$('modal').className=kind;$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modalActions').replaceChildren();
+ for(const item of buttons){const b=document.createElement('button');b.textContent=item.label;b.className=item.className||'modalButton';b.onclick=item.action;$('modalActions').appendChild(b);}
+ $('overlay').classList.add('show');
+}
+function closeModal(){modalOpen=false;$('overlay').classList.remove('show');if(pendingBingo){pendingBingo=false;showBingoEffect();}}
+function closeAndContinue(){closeModal();render();processPending();}
+function lineStatus(){const bingo=[],reach=[];for(const line of LINES){const count=line.filter(i=>state.cells[i].open).length;if(count===8)bingo.push(line);else if(count===7)reach.push(line);}return {bingo,reach};}
+function reachTargets(){const result=new Map();for(let n=0;n<LINES.length;n++){
+ const line=LINES[n];if(line.some(i=>state.cells[i].blackout))continue;
+ const unopened=line.filter(i=>!state.cells[i].open);if(unopened.length!==1)continue;
+ const i=unopened[0],c=state.cells[i];if(c.type==='pink'||c.type==='gray')continue;
+ if(!result.has(i))result.set(i,[]);result.get(i).push(n);
+}return result;}
+function showBingoEffect(){const count=lineStatus().bingo.length;$('bingoText').textContent=count===18?'ALL BINGO!':'BINGO!';$('bingoEffect').classList.add('show');}
+function showBingoIfNew(before){if(lineStatus().bingo.length<=before)return;if(modalOpen)pendingBingo=true;else showBingoEffect();}
+$('bingoEffect').onclick=()=>{$('bingoEffect').classList.remove('show');processPending();};
+function getChallenge(i){return state.challenges[String(i)]||null;}
+function nextReach(){if(!state.started||modalOpen)return;for(const [i] of reachTargets()){
+ const key=String(i);if(getChallenge(i)||state.reachSeen.includes(key))continue;
+ state.reachSeen.push(key);save();showReachChoice(i);return;
+}}
+function showReachChoice(i){if(state.cells[i].open||state.cells[i].blackout)return;
+ const buttons=[{label:'💗 推し：'+state.favorite,className:'choice first',action:()=>chooseReach(i,'first')}];
+ if(state.secret)buttons.push({label:'💜 今日から推し：'+state.secret,className:'choice second',action:()=>chooseReach(i,'second')});
+ buttons.push({label:'🎲 ランダム',className:'choice random',action:()=>chooseReach(i,'random')});
+ buttons.push({label:'あとで選ぶ',className:'modalButton defer',action:()=>{state.reachSeen=state.reachSeen.filter(k=>k!==String(i));save();closeModal();render();}});
+ showModal('🎯 リーチ！','<div class="bigMessage">ビンゴの瞬間！</div><p>最後の1マスをどうする？</p><p>💗 推し系：3回会う<br>🎲 ランダム：1回で判定</p>',buttons,'reachModal');
+}
+function chooseReach(i,kind){const c=state.cells[i];if(c.open||c.blackout)return;
+ const name=kind==='first'?state.favorite:kind==='second'?state.secret:pick(['A','B','塩浜']);if(!name)return;
+ const required=kind==='random'?1:3;c.type='station';c.name=name;c.hiddenStation=null;c.open=false;
+ state.challenges[String(i)]={kind,name,required,visits:0,approved:false,rejected:false};save();closeModal();render();showChallenge(i);
+}
+function showChallenge(i){const ch=getChallenge(i);if(!ch||ch.approved||ch.rejected||state.cells[i].blackout)return;
+ if(ch.required===1||ch.visits>=2){showFinalApproval(i);return;}
+ const first=ch.visits===0;
+ showModal('💗 推しチャレンジ',`<div class="bigName">${ch.name}</div><div class="progress"><span class="${ch.visits>=1?'done':''}">1</span><span class="${ch.visits>=2?'done':''}">2</span><span>3</span></div><div class="bigMessage">${first?'1回目！':'もう一回会えた？'}</div><p>1回目・2回目は自分で押せます。</p>`,[
+ {label:first?'1回目：会えた！':'2回目：会えた！',className:'modalButton restore',action:()=>recordVisit(i)},
+ {label:'あとで',className:'modalButton defer',action:closeAndContinue}
+ ],'pink');
+}
+function recordVisit(i){const ch=getChallenge(i);if(!ch||ch.required!==3||ch.visits>=2)return;ch.visits++;save();closeModal();render();
+ showModal(ch.visits===1?'💗 1回目クリア！':'💗 2回目クリア！',`<div class="bigName">${ch.name}</div><div class="bigMessage">${ch.visits===1?'もう一回会いに来て！':'あと一回会いに来て！'}</div>${ch.visits===2?'<p>3回目は本人に判定してもらってね。</p>':''}`,[{label:'OK',action:closeAndContinue}],'pink');
+}
+function showFinalApproval(i){const ch=getChallenge(i);if(!ch||ch.approved||ch.rejected)return;if(ch.required===3&&ch.visits<2){showChallenge(i);return;}
+ showModal('🎉 ビンゴです！推して！',`<div class="bigName">${ch.name}</div><div class="bigMessage">ビンゴです！推して！</div><p>※該当マスの人に押してもらいましょう</p><p>${ch.required===3?'3回目の最終判定です。':'1回で判定します。'}</p>`,[
+ {label:'BINGO',className:'approve',action:()=>approveChallenge(i)},
+ {label:'却下',className:'reject',action:()=>confirmReject(i)},
+ {label:'あとで',className:'modalButton defer',action:closeAndContinue}
+ ],'finalModal');
+}
+function approveChallenge(i){const ch=getChallenge(i);if(!ch||ch.approved||ch.rejected)return;const before=lineStatus().bingo.length;ch.approved=true;state.cells[i].open=true;state.last=i;save();closeModal();render();showBingoIfNew(before);if(!$('bingoEffect').classList.contains('show'))processPending();}
+function confirmReject(i){const ch=getChallenge(i);if(!ch)return;showModal('⚠️ 却下しますか？',`<div class="bigName">${ch.name}</div><p>却下すると、このマスはブラックアウトし、以後開封できません。</p>`,[
+ {label:'却下する',className:'modalButton danger',action:()=>rejectChallenge(i)},
+ {label:'判定に戻る',className:'modalButton defer',action:()=>showFinalApproval(i)}
+ ],'finalModal');}
+function rejectChallenge(i){const ch=getChallenge(i);if(!ch||ch.approved)return;ch.rejected=true;const c=state.cells[i];c.open=false;c.blackout=true;c.brad=false;c.name='■';state.last=null;save();closeModal();render();showModal('ブラックアウト','<div class="bigMessage">却下されました。</div><p>対象マスはブラックアウトしました。</p>',[{label:'戻る',action:closeAndContinue}]);}
+function showStart(){if(state.started)return;const options=STAFF_ORDER.filter(n=>n!=='マークさん').map(n=>`<option value="${n}">${n}</option>`).join('');showModal('💗 推しスタッフを選んで！',`<p>ゲーム開始後は変更できません。</p><select id="favoriteSelect">${options}</select>`,[
+ {label:'このスタッフを推す！',action:()=>chooseFavorite($('favoriteSelect').value)},
+ {label:'戻る',className:'modalButton defer',action:closeModal}
+ ],'pink');}
+function chooseFavorite(name){if(state.started||!STAFF.includes(name)||name==='マークさん')return;state.favorite=name;state.secret=null;state.started=true;state.secretRaceVersion=0;prepareSecretRace(state);save();closeModal();render();processPending();}
+function completed(name){if(!name)return false;const cells=state.cells.filter(c=>c.type==='staff'&&c.name===name);return cells.length>0&&cells.every(c=>c.open);}
+function evaluateEvents(){if(modalOpen||!state.started)return false;prepareSecretRace(state);const first=state.events.first,second=state.events.second;
+ // 最多パネルの推し以外の候補のうち、最初に全部開いた人が今日から推し
+ if(!state.secret&&!second.triggered){const winner=(state.secretCandidates||[]).find(n=>completed(n));if(winner){state.secret=winner;second.triggered=true;second.held=false;save();}}
+ if(!first.triggered&&completed(state.favorite)){first.triggered=true;save();openEvent('first');return true;}
+ if(second.triggered&&!second.done&&!second.held){openEvent('second');return true;}
  return false;
-};
-
-// 現在のゲームにも新ルールを適用
-prepareSecretRace(state);
+}
+function openEvent(key){const e=state.events[key];if(!e.triggered||e.done)return;const first=key==='first',name=first?state.favorite:state.secret;
+ showModal(first?'💗 推しスタッフイベント！':'✨ 今日から推しスタッフ！',`<div class="bigName">${name}</div><div class="bigMessage">${first?'あなたが私の推しなんです！':'今日からあなたが私の推しです！'}</div><p>スタッフ本人にスマホを見せて押してもらってね！</p>`,[
+ {label:'押して！',className:'push',action:()=>executeEvent(key)},
+ {label:'イベントを保留する',className:'modalButton defer',action:()=>holdEvent(key)}
+ ],first?'pink':'gray');}
+function holdEvent(key){state.events[key].held=true;save();closeModal();render();processPending();}
+function executeEvent(key){const e=state.events[key];if(e.done)return;const target=key==='first'?'pink':'gray';for(const c of state.cells)if(c.type===target){c.type=key==='first'?'unlockedPink':'unlockedGray';c.name=c.hiddenStation||pick(AREAS);c.open=false;}
+ e.done=true;e.held=false;save();closeModal();render();showModal('🎉 パネル解放！',`<div class="bigMessage">${key==='first'?'ピンク':'グレー'}の8マスが解放！</div>`,[{label:'ビンゴに戻る',action:closeAndContinue}]);}
+function processPending(){if(modalOpen||!state.started||$('bingoEffect').classList.contains('show'))return;if(evaluateEvents())return;nextReach();}
+function tap(i){if(!state.started||modalOpen)return;const c=state.cells[i];if(c.blackout){alert('このマスはブラックアウトしています。');return;}
+ const ch=getChallenge(i);if(ch){if(!ch.approved&&!ch.rejected)showChallenge(i);return;}
+ if(c.type==='pink'||c.type==='gray'){alert('このマスはイベントで解放されます！');return;}
+ if(c.brad)return;
+ const before=lineStatus().bingo.length;c.open=!c.open;state.last=c.open?i:null;save();render();
+ if(c.open&&c.type==='staff'&&evaluateEvents()){showBingoIfNew(before);return;}
+ showBingoIfNew(before);if(!$('bingoEffect').classList.contains('show'))processPending();
+}
+function updateSearchOptions(){const sel=$('search');sel.replaceChildren();const e=document.createElement('option');e.value='';e.textContent='スタッフを選択';sel.appendChild(e);for(const name of STAFF_ORDER){const o=document.createElement('option');o.value=name;o.textContent=name;sel.appendChild(o);}sel.value=searchValue;}
+function bradRemaining(){return state.started&&state.bradLastUsed?Math.max(0,BRAD_COOLDOWN-(Date.now()-state.bradLastUsed)):0;}
+function updateBradTimer(){const r=bradRemaining();$('bradButton').disabled=!state.started||r>0;$('bradTimer').style.display=r>0?'block':'none';if(r>0)$('bradTimer').textContent='B 再使用まで\n'+formatRemaining(r);}
+function openBrad(){if(!state.started||bradRemaining()>0||modalOpen)return;showModal('🟠 突然のブラッドさん。','<div class="bigMessage">ボタンを押してもらいますか？</div><p>実行後は24時間使用できません。</p>',[
+ {label:'はい',action:showBradPush},{label:'いいえ',className:'modalButton defer',action:executeBradNo},{label:'戻る',className:'modalButton defer',action:closeModal}
+ ],'bradModal');}
+function showBradPush(){showModal('🟠 ブラッドさん！','<div class="bigMessage">未開封のマスを1枚解放してください！</div>',[
+ {label:'推す！',className:'push bradPush',action:executeBradYes},{label:'やめる',className:'modalButton defer',action:closeModal}
+ ],'bradModal');}
+function executeBradYes(){if(bradRemaining()>0)return;const candidates=[];state.cells.forEach((c,i)=>{if(!c.open&&!c.blackout&&!getChallenge(i)&&c.type!=='pink'&&c.type!=='gray')candidates.push(i);});
+ if(!candidates.length){showModal('解放できません','<p>対象マスがありません。</p>',[{label:'戻る',action:closeModal}],'bradModal');return;}
+ const before=lineStatus().bingo.length,i=pick(candidates),c=state.cells[i];c.open=true;c.brad=true;state.last=null;state.bradLastUsed=Date.now();save();closeModal();render();showModal('🟠 ブラッドさんの力！',`<div class="bigMessage">${c.name}<br>1マス解放！</div><p>オレンジ色で固定されます。次は24時間後！</p>`,[{label:'ビンゴに戻る',action:()=>{closeModal();render();showBingoIfNew(before);if(!modalOpen)processPending();}}],'bradModal');}
+function executeBradNo(){if(bradRemaining()>0)return;const pink=[],gray=[],other=[];state.cells.forEach((c,i)=>{if(c.open||c.blackout||getChallenge(i))return;if(c.type==='pink'||c.type==='unlockedPink')pink.push(i);else if(c.type==='gray'||c.type==='unlockedGray')gray.push(i);else if(c.type==='staff'||c.type==='station')other.push(i);});
+ if(!pink.length||!gray.length||!other.length){showModal('変換できません','<p>対象となる未開封マスが足りません。</p>',[{label:'戻る',action:closeModal}],'bradModal');return;}
+ const selected=[pick(pink),pick(gray),pick(other)],stations=shuffle(STATIONS).slice(0,3);selected.forEach((i,n)=>{const c=state.cells[i];if(c.type==='pink'||c.type==='gray')c.hiddenStation=stations[n];else{c.name=stations[n];if(c.type==='staff')c.type='station';}});
+ state.bradLastUsed=Date.now();state.last=null;save();closeModal();render();showModal('🟠 ブラッドさんの置き土産！','<div class="bigMessage">3マスがステーションに変化！</div><p>封印中のマスは解放時に表示されます。次は24時間後！</p>',[{label:'ビンゴに戻る',action:closeAndContinue}],'bradModal');}
+function render(){updateSearchOptions();const {bingo,reach}=lineStatus(),bset=new Set(bingo.flat()),rset=new Set(reach.flat());$('board').replaceChildren();let matches=0;
+ state.cells.forEach((c,i)=>{const b=document.createElement('button');b.className='cell '+c.type;if(c.open)b.classList.add('open');if(c.open&&state.last===i)b.classList.add('last');if(!c.open&&rset.has(i))b.classList.add('reach');if(c.open&&bset.has(i))b.classList.add('bingo');if(c.brad)b.classList.add('brad');const ch=getChallenge(i);if(ch&&!ch.approved&&!ch.rejected)b.classList.add('challenge');if(searchValue&&c.type==='staff'&&c.name===searchValue&&!c.open&&!c.blackout){b.classList.add('searchHit');matches++;}if(c.blackout){b.classList.add('blackout');b.textContent='■';}else b.textContent=c.name;b.onclick=()=>tap(i);$('board').appendChild(b);});
+ $('searchCount').textContent=searchValue?`「${searchValue}」の未開封：${matches}枚`:'未開封のスタッフマスが青く光ります';
+ const opened=state.cells.filter(c=>c.open).length;const validReach=reachTargets();const reachCount=[...validReach.values()].reduce((n,a)=>n+a.length,0);
+ $('status').textContent=`開封 ${opened}/64 ｜ リーチ ${reachCount} ｜ ビンゴ ${bingo.length}`+(bingo.length===18?' 🎉 ALL BINGO!':'');
+ $('chosen').textContent=state.started?`💗 推し：${state.favorite} ｜ 💜 今日から推し：${state.secret||'未決定'}`:'💗 推しスタッフを選んでゲーム開始！';
+ $('regenerate').disabled=state.started;$('start').disabled=state.started;$('start').textContent=state.started?'🔒 ゲーム開始済み':'💗 推しを選んで開始';
+ for(const [id,key,num] of [['hold1','first','①'],['hold2','second','②']]){const e=state.events[key],b=$(id);b.classList.toggle('active',e.held&&!e.done);b.disabled=!e.held||e.done;b.textContent=e.done?`イベント${num} 実行済み`:e.held?`✨ イベント保留${num}（再開）`:`イベント保留${num}`;}
+ updateBradTimer();updateBackupInfo();
+}
+function showResetConfirm(){if(modalOpen)return;showModal('⚠️ カードをリセット','<div class="bigMessage">最初からやり直しますか？</div><p>カード・推し・Bボタンの制限を初期化します。リセット直前の状態は保存します。</p>',[
+ {label:'リセットする',className:'modalButton danger',action:executeReset},{label:'キャンセル',className:'modalButton defer',action:closeModal}
+ ]);}
+function executeReset(){if(!writeJSON(RESET_BACKUP_KEY,makeBackup()))return;state=makeCard();searchValue='';pendingBingo=false;save();closeModal();render();showModal('🔄 リセット完了','<p>新しいカードになりました。間違えた場合は「ロード」からリセット直前に戻せます。</p>',[{label:'OK',action:closeModal}]);}
+function showLoadMenu(){if(modalOpen)return;const a=getAutoBackup(),r=getResetBackup(),ha=a&&validState(a.data),hr=r&&validState(r.data);if(!ha&&!hr){showModal('📂 ロード','<p>バックアップがありません。</p>',[{label:'閉じる',action:closeModal}]);return;}
+ const buttons=[];if(ha)buttons.push({label:'💾 12時間バックアップから復元',className:'modalButton restore',action:()=>confirmRestore('auto',a)});if(hr)buttons.push({label:'↩️ リセット直前に戻す',className:'modalButton restore',action:()=>confirmRestore('reset',r)});buttons.push({label:'キャンセル',className:'modalButton defer',action:closeModal});showModal('📂 ロードするデータを選択',`<p><b>12時間バックアップ</b><br>${ha?formatDate(a.savedAt):'保存なし'}</p><p><b>リセット直前</b><br>${hr?formatDate(r.savedAt):'保存なし'}</p>`,buttons);}
+function confirmRestore(type,backup){if(!backup||!validState(backup.data))return;const label=type==='auto'?'12時間バックアップ':'リセット直前';showModal('⚠️ 復元の確認',`<div class="bigMessage">${label}に戻しますか？</div><p>${formatDate(backup.savedAt)}</p><p>現在の進行状況は上書きされます。</p>`,[
+ {label:'この状態に復元する',className:'modalButton restore',action:()=>executeRestore(type)},{label:'キャンセル',className:'modalButton defer',action:closeModal}
+ ]);}
+function executeRestore(type){const backup=type==='auto'?getAutoBackup():getResetBackup();if(!backup||!validState(backup.data)){alert('バックアップが見つかりません。');return;}state=migrateState(clone(backup.data));searchValue='';pendingBingo=false;save();closeModal();render();showModal('📂 ロード完了！',`<div class="bigMessage">カードを復元しました！</div><p>${formatDate(backup.savedAt)}</p>`,[{label:'ビンゴに戻る',action:closeAndContinue}]);}
+$('search').onchange=e=>{searchValue=e.target.value;render();};
+$('regenerate').onclick=()=>{if(state.started)return;state=makeCard();searchValue='';save();render();};
+$('start').onclick=showStart;
+$('hold1').onclick=()=>openEvent('first');
+$('hold2').onclick=()=>openEvent('second');
+$('bradButton').onclick=openBrad;
+$('resetButton').onclick=showResetConfirm;
+$('loadButton').onclick=showLoadMenu;
+state=loadState();
+// 保存済みデータを新ルールへ移行してから上書き
 save();
-
-/* =====================================
-   追加更新ここまで
-===================================== */
+if(!getAutoBackup())autoBackup(true);
+autoBackup(false);render();
+setInterval(()=>autoBackup(false),60000);
+setInterval(updateBradTimer,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){autoBackup(false);updateBradTimer();}});
+window.addEventListener('focus',()=>{autoBackup(false);updateBradTimer();});
+if(state.started){const pending=['first','second'].find(key=>{const e=state.events[key];return e.triggered&&!e.done&&!e.held;});if(pending)openEvent(pending);else processPending();}
+</script>
+</body>
+</html>
